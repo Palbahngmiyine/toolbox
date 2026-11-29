@@ -10,19 +10,19 @@
       "source": "./",
       "description": "Take one work item from spec to a merged pull request on a minimal token budget, with commands for parallel lanes, design before code, competing candidates, explaining a change with a quiz, goal-bound research, and improving the line.",
       "skills": [
-        "./skills/dolpa",
-        "./skills/swarm",
-        "./skills/architecting",
-        "./skills/arena",
+        "./skills/deliver",
+        "./skills/parallel",
+        "./skills/design",
+        "./skills/compete",
         "./skills/teach",
         "./skills/research",
-        "./skills/outer-loop"
+        "./skills/improve"
       ],
       "userConfig": {
         "allowed_vendors": {
           "type": "string",
           "title": "Vendors that may read the code",
-          "description": "Comma-separated CLIs that may read the repository for review, arena, and mediation: claude, codex, gemini, agy, cursor-agent. Remove any vendor the code must not reach.",
+          "description": "Comma-separated CLIs that may read the repository for review, compete, and mediation: claude, codex, gemini, agy, cursor-agent. Remove any vendor the code must not reach.",
           "default": "claude,codex,gemini,agy,cursor-agent"
         },
         "review_order": {
@@ -34,19 +34,19 @@
         "claude_model": {
           "type": "string",
           "title": "Claude model",
-          "description": "Value for claude --model in arena's Claude seat, such as opus. Workers follow the line's model table. 'default' leaves the flag out.",
+          "description": "Value for claude --model in compete's Claude seat, such as opus. Workers follow the line's model table. 'default' leaves the flag out.",
           "default": "default"
         },
         "codex_model": {
           "type": "string",
           "title": "Codex model",
-          "description": "Value for codex -m in review and arena. 'default' leaves the flag out so the CLI uses its own default.",
+          "description": "Value for codex -m in review and compete. 'default' leaves the flag out so the CLI uses its own default.",
           "default": "default"
         },
         "gemini_model": {
           "type": "string",
           "title": "Gemini model",
-          "description": "Value for gemini -m in review and arena. 'default' leaves the flag out so the CLI uses its own default.",
+          "description": "Value for gemini -m in review and compete. 'default' leaves the flag out so the CLI uses its own default.",
           "default": "default"
         },
         "agy_model": {
@@ -58,7 +58,7 @@
         "max_budget_usd": {
           "type": "number",
           "title": "Budget per unattended run (USD)",
-          "description": "Passed to claude -p --max-budget-usd for swarm workers and arena seats.",
+          "description": "Passed to claude -p --max-budget-usd for parallel workers and compete seats.",
           "default": 5,
           "min": 0.5
         }

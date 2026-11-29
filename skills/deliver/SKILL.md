@@ -1,33 +1,33 @@
 ---
-name: dolpa
-description: Take one work item, such as a spec task, an issue, or a plain request, from spec to a merged pull request on a minimal token budget, with deterministic gates first, one independent review per green head, and the user asked only for critical decisions. Invoke with /dolpa:dolpa; the plugin's other commands are /dolpa:swarm, /dolpa:architecting, /dolpa:arena, /dolpa:teach, /dolpa:research, and /dolpa:outer-loop. Do not use for reviews of someone else's PR or single edits.
+name: deliver
+description: Take one work item, such as a spec task, an issue, or a plain request, from spec to a merged pull request on a minimal token budget, with deterministic gates first, one independent review per green head, and the user asked only for critical decisions. Invoke with /dolpa:deliver; the plugin's other commands are /dolpa:parallel, /dolpa:design, /dolpa:compete, /dolpa:teach, /dolpa:research, and /dolpa:improve. Do not use for reviews of someone else's PR or single edits.
 disable-model-invocation: true
 ---
 
-# Dolpa
+# Deliver
 
 Run one work item through a fixed line. Repository instructions and the user's standing approvals outrank this skill; where they are silent, this skill decides. Without a standing merge approval for the repository, stop at a reviewed, green pull request. A work item is whatever the repository already tracks: a task in a spec, an issue, or a request made in the conversation. Do not create issues, labels, or tracking files in a repository that does not use them.
 
 ## Commands
 
-Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, where `<name>` follows `dolpa:`. A file read this way shows `${...}` unreplaced: there, `${CLAUDE_SKILL_DIR}` is that file's own directory, and each `${user_config.KEY}` is the value this file gives, with `claude_model` set to `${user_config.claude_model}` and `agy_model` to `${user_config.agy_model}`. After about ten merged items, suggest `/dolpa:outer-loop` once.
+Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, where `<name>` follows `dolpa:`. A file read this way shows `${...}` unreplaced: there, `${CLAUDE_SKILL_DIR}` is that file's own directory, and each `${user_config.KEY}` is the value this file gives, with `claude_model` set to `${user_config.claude_model}` and `agy_model` to `${user_config.agy_model}`. After about ten merged items, suggest `/dolpa:improve` once.
 
 | Command | Use |
 |---|---|
-| `/dolpa:dolpa <item>` | One work item through the line |
-| `/dolpa:swarm <work>` | Work too large for one item, run as parallel lanes |
-| `/dolpa:architecting <item>` | Fix the shape before code; the Spec state reads it too |
-| `/dolpa:arena <task>` | Independent candidates of one artifact, for a choice expensive to reverse |
+| `/dolpa:deliver <item>` | One work item through the line |
+| `/dolpa:parallel <work>` | Work too large for one item, run as parallel lanes |
+| `/dolpa:design <item>` | Fix the shape before code; the Spec state reads it too |
+| `/dolpa:compete <task>` | Independent candidates of one artifact, for a choice expensive to reverse |
 | `/dolpa:teach <target>` | Explain a change, then quiz the user on it |
 | `/dolpa:research <question>` | An external fact a goal is waiting on; also runs alone |
-| `/dolpa:outer-loop` | Improve the line itself; never during an item |
+| `/dolpa:improve` | Improve the line itself; never during an item |
 
 ## Line
 
 | State | Work | Exit |
 |---|---|---|
 | Intake | Check the item for acceptance criteria and scope, with a template or script where one exists. An external fact it waits on goes to `/dolpa:research`. | Checkable acceptance criteria and a list of what is out of scope |
-| Spec | Write the requirement, the design note per `${CLAUDE_SKILL_DIR}/../architecting/SKILL.md`, tasks, and failing acceptance tests. | Item ready to implement |
+| Spec | Write the requirement, the design note per `${CLAUDE_SKILL_DIR}/../design/SKILL.md`, tasks, and failing acceptance tests. | Item ready to implement |
 | Implement | One task, one fresh session, one branch. | Required local checks pass, PR opened |
 | Verify | CI only. No model. | Every required check is green on the head |
 | Review | One isolated reviewer reads the diff, as Review below sets out. | No blocking finding on the current head |
@@ -51,7 +51,7 @@ Record the state where the item lives, so any session can resume it without earl
 - Never ask a model what a compiler, linter, test, `git`, or `gh` can answer.
 - Keep tool output out of context. Send check output to a file and read the summary; on failure read only the failing section.
 - Do not review a red head. Classify the failure before spending a fix cycle. A failure in code the diff does not touch means a stale base, so update from the base. A flake gets one `gh run rerun <id> --failed`, never a second. Only a failure in the diff's own code is a fix cycle.
-- No fan-out by default. `${CLAUDE_SKILL_DIR}/../arena/SKILL.md` runs only when one attempt would lock in the wrong shape and reversing it later is expensive.
+- No fan-out by default. `${CLAUDE_SKILL_DIR}/../compete/SKILL.md` runs only when one attempt would lock in the wrong shape and reversing it later is expensive.
 - Route by need. Raise the model or effort only after a failed attempt, and say why.
 
   | Work | Model | Effort |
@@ -66,7 +66,7 @@ Record the state where the item lives, so any session can resume it without earl
 ## Review
 
 - The reviewer is a separate process or a fresh subagent working in a checkout of the head with no uncommitted changes. Never a fork or a continuation of the authoring session. One completed review per head.
-- Run only vendors in `${user_config.allowed_vendors}`, this session's own included; when none of them works, mark the item `needs-human`. Skip the vendor the item records as its arena judge while another allowed vendor works. Take the first reviewer that works, in this order: other vendors' CLIs in the order `${user_config.review_order}`: `codex review --base <branch> -c model="${user_config.codex_model}"`, `gemini -p -m ${user_config.gemini_model}`, or `cursor-agent -p`; then the author's vendor on a different model, such as `claude -p --model <other>`; then the author's own model in a fresh process. A model value of `default` means leaving that flag out. A different vendor is preferred, not required. The isolation rules below hold for every one of them.
+- Run only vendors in `${user_config.allowed_vendors}`, this session's own included; when none of them works, mark the item `needs-human`. Skip the vendor the item records as its competition judge while another allowed vendor works. Take the first reviewer that works, in this order: other vendors' CLIs in the order `${user_config.review_order}`: `codex review --base <branch> -c model="${user_config.codex_model}"`, `gemini -p -m ${user_config.gemini_model}`, or `cursor-agent -p`; then the author's vendor on a different model, such as `claude -p --model <other>`; then the author's own model in a fresh process. A model value of `default` means leaving that flag out. A different vendor is preferred, not required. The isolation rules below hold for every one of them.
 - A reviewer that exits non-zero, reports a usage limit, or returns nothing has not reviewed. Do not retry it or wait for it. Move to the next, and name in the description the reviewer that ran and why each earlier one did not. A review bot on the pull request that has not finished is not the review.
 - Its whole input is the base and head commits and the acceptance criteria. Withhold the conversation, the pull request description, the author's summary, test results, and earlier findings, and tell it not to read the pull request or the commit log. Say nothing about what the change fixes or why it is safe.
 - It reports only defects it can show, most severe first, ten at most: file and line, the input or state that fails, and the wrong result. An empty report is a valid result. It does not rerun checks CI ran, and opens files outside the diff only to confirm a suspected defect.

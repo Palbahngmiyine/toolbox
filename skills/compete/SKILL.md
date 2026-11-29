@@ -1,14 +1,14 @@
 ---
-name: arena
-description: Have up to three vendor CLIs each write one read-only artifact, such as a design, a spec section, or a research answer, judge them blind, and graft the strongest parts into one base. Invoke with /dolpa:arena. Not for product code.
+name: compete
+description: Have up to three vendor CLIs each write one read-only artifact, such as a design, a spec section, or a research answer, judge them blind, and graft the strongest parts into one base. Invoke with /dolpa:compete. Not for product code.
 disable-model-invocation: true
 ---
 
-# Arena
+# Compete
 
-Use this for `/dolpa:arena <task>`, or when `${CLAUDE_SKILL_DIR}/../architecting/SKILL.md` sends a decision here. The line is `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md`. It makes several independent candidates of one artifact, such as a design shape, a spec section, or a research answer, picks a base, and grafts the strongest parts of the others into it. Repository instructions and the user's standing approvals outrank this file.
+Use this for `/dolpa:compete <task>`, or when `${CLAUDE_SKILL_DIR}/../design/SKILL.md` sends a decision here. The line is `${CLAUDE_SKILL_DIR}/../deliver/SKILL.md`. It makes several independent candidates of one artifact, such as a design shape, a spec section, or a research answer, picks a base, and grafts the strongest parts of the others into it. Repository instructions and the user's standing approvals outrank this file.
 
-An explicit `/dolpa:arena` always runs. The line and architecting escalate here on their own only when one attempt would lock in the wrong shape and reversing that later is expensive; otherwise they make the artifact alone, since three candidates cost three times one. The arena touches no product code and adds no file to the repository.
+An explicit `/dolpa:compete` always runs. The line and `design` escalate here on their own only when one attempt would lock in the wrong shape and reversing that later is expensive; otherwise they make the artifact alone, since three candidates cost three times one. A competition touches no product code and adds no file to the repository.
 
 ## Seats
 
@@ -38,7 +38,7 @@ Start every allowed seat at once, read-only, each writing to its own file in `OU
 - `codex exec -s read-only -m ${user_config.codex_model} -o "$OUT/codex.md" "$BRIEF"`
 - `gemini -p "$BRIEF" --approval-mode plan -m ${user_config.gemini_model} > "$OUT/gemini.md"`
 
-A seat that exits non-zero, reports a usage limit, or returns nothing has not answered: do not retry or wait, as in the line's Review. Two answers still make an arena. With fewer, make the artifact alone and record why the arena did not run.
+A seat that exits non-zero, reports a usage limit, or returns nothing has not answered: do not retry or wait, as in the line's Review. Two answers still make a competition. With fewer, make the artifact alone and record why the competition did not run.
 
 ## Converge or Judge
 
@@ -46,7 +46,7 @@ Read every answer in full and score each against the rubric, criterion by criter
 
 - Converged: the same substance, whatever the names. For a design that means the same module boundaries and state owners. Take that answer and skip the judge. Agreement is not evidence, so the probe below still runs.
 - Diverged on the solution: copy the answers to labels `A`, `B`, `C` in shuffled order with vendor names removed, and keep the map to yourself. Start the judge in a fresh process with only the rubric and the labeled answers. It returns a score per criterion per label and one recommended base, nothing else. When it agrees with you, that is the base. When it does not, reread both picks' rejected alternatives, decide, and record why.
-- Diverged on what the problem is: the brief was under-specified. Fix it and run the arena once more. A second divergence goes to the user as one question with the two leading answers and what each costs.
+- Diverged on what the problem is: the brief was under-specified. Fix it and run the competition once more. A second divergence goes to the user as one question with the two leading answers and what each costs.
 
 ## Graft and Prove
 

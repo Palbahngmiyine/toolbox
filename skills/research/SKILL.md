@@ -7,7 +7,7 @@ description: Answer the questions a goal is waiting on from primary sources, and
 
 Research exists to unblock one goal. It fails by volume: reading that grows past what the goal needs, or material produced in place of the action the goal requires. Every step below is measured against the goal, not against the topic.
 
-It runs on its own, in any directory, with no work item or pull request. Inside `dolpa`, the line calls it from Intake, Spec, or architecting, and the result goes where the item lives. Repository instructions outrank this skill.
+It runs on its own, in any directory, with no work item or pull request. Inside `dolpa`, the line calls it from Intake, Spec, or `design`, and the result goes where the item lives. Repository instructions outrank this skill.
 
 ## Goal Card
 
