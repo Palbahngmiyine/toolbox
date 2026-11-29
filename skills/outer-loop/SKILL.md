@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Outer Loop
 
-Use this for `/dolpa:outer-loop` after about ten merged items, never during an item. It changes the dolpa skills in the plugin's source repository, not the product and not the installed copy under `${CLAUDE_SKILL_DIR}`, which is overwritten on update. Without a checkout of the source repository, write the proposed changes in chat for the user. Repository instructions and the user's standing approvals outrank this skill, and the user merges every change it proposes.
+Use this for `/dolpa:outer-loop` after about ten merged items, never during an item. It changes the dolpa skills through a branch in a checkout of the plugin's source repository, not the product. `${CLAUDE_SKILL_DIR}` is that checkout when the marketplace was added from its local path; otherwise it is a cached copy that an update overwrites, so do not edit it. Without a checkout, write the proposed changes in chat for the user. Repository instructions and the user's standing approvals outrank this skill, and the user merges every change it proposes.
 
 - Collect from merged pull requests: review findings, fix cycles per item, and every `needs-human` cause.
 - Turn a finding seen twice into a deterministic check such as a lint rule, test, CI step, or hook. Then delete the instruction text it replaces.

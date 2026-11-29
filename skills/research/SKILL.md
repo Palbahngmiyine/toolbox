@@ -33,7 +33,7 @@ Check the premises first, cheapest first, including the user's own records when 
 
 ## Check
 
-- This session, not the reader, opens two citations at random. Each must land on the thing itself, a documentation section or a source line, not on a summary of it. A citation that fails removes its claim or marks it unverified.
+- This session, not the reader, opens two citations at random, or every citation when there are fewer. Each must land on the thing itself, a documentation section or a source line, not on a summary of it. A citation that fails removes its claim or marks it unverified.
 - Label each claim as stated by the source, observed by running something, or inferred. Report conflicting sources side by side with their versions; do not average them.
 
 ## Output
