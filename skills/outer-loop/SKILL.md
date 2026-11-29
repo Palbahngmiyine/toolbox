@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Outer Loop
 
-Use this for `/dolpa:outer-loop` after about ten merged items, never during an item. It changes the line in `../dolpa/SKILL.md` and its sibling skills, not the product.
+Use this for `/dolpa:outer-loop` after about ten merged items, never during an item. It changes the line in `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md` and its sibling skills, not the product. Repository instructions and the user's standing approvals outrank this skill, and the user merges every change it proposes.
 
 - Collect from merged pull requests: review findings, fix cycles per item, and every `needs-human` cause.
 - Turn a finding seen twice into a deterministic check such as a lint rule, test, CI step, or hook. Then delete the instruction text it replaces.

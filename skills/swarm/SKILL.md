@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Use this for `/dolpa:swarm <work>`: one piece of work too large for one item. Do not use it for a single item or for gathering several answers to one decision; that is `/dolpa:arena`.
 
-Run many items of the work through the line in `../dolpa/SKILL.md` at once; paths here are relative to this file's directory. Each worker follows the line up to a reviewed, green head; this file decides what runs when and lands the results. Repository instructions and the user's standing approvals outrank both.
+Run many items of the work through the line in `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md` at once. Each worker follows the line up to a reviewed, green head; this file decides what runs when and lands the results. Repository instructions and the user's standing approvals outrank both.
 
 Parallel work does not lower what an item costs. It shortens the wait, and every conflict, duplicate, or rebase it causes is paid for twice. Prefer fewer lanes that never collide over more lanes that do.
 
@@ -23,7 +23,7 @@ Parallel work does not lower what an item costs. It shortens the wait, and every
 
 Do this once, on the strongest model, before any worker starts.
 
-- Write the spec for the whole work, then cut it into items that each pass Intake and the line's size limit. Settle a decision that spans items with `../architecting/SKILL.md` before cutting.
+- Write the spec for the whole work, then cut it into items that each pass Intake and the line's size limit. Settle a decision that spans items with `${CLAUDE_SKILL_DIR}/../architecting/SKILL.md` before cutting.
 - Record the items where the repository already tracks work, such as the spec's task list or sub-issues. Each item names the paths it may change and the items it depends on. A worker that needs a path outside its list stops and reports; it does not edit that path.
 - Give a file that many items must touch, such as registration, routing, schema, or a lock file, to one item scheduled before the others.
 - Branch items from the base branch. Stack an item on another only when it needs code that is not merged yet.
@@ -41,7 +41,7 @@ A lane is a chain of items in which each depends on the one before. Items in a l
 ## Run
 
 - Run a pilot first: one item alone through the whole line, landed where merging is approved. Correct the item size, the path lists, and the brief from what it shows before starting a second lane.
-- A worker's brief is one line. A headless session gets `/dolpa:dolpa <item>`. A subagent cannot invoke the skill by name, so it gets the item and the path of `../dolpa/SKILL.md` to read. Do not paste the plan or another item's result into it.
+- A worker's brief is one line. A headless session gets `/dolpa:dolpa <item>`. A subagent cannot invoke the skill by name, so it gets the item and the absolute path `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md` to read. Do not paste the plan or another item's result into it.
 - Start workers in the background, for example `claude -p --worktree <item> --model <m> --max-budget-usd <n> "/dolpa:dolpa <item>"`, or as subagents with worktree isolation. One worktree holds one item.
 - Wait on completion notices or `gh pr checks <n> --watch`. Do not poll, and do not read a worker's output while it runs.
 - A worker ends with at most five lines: item, pull request, state, blocker. Take everything else from `gh pr view <n> --json state,mergeable,statusCheckRollup,labels`.

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Arena
 
-Use this for `/dolpa:arena <task>`, or when `../architecting/SKILL.md` sends a decision here. Paths are relative to this file's directory, and the line is `../dolpa/SKILL.md`. It makes several independent candidates of one artifact, such as a design shape, a spec section, or a research answer, picks a base, and grafts the strongest parts of the others into it. Repository instructions and the user's standing approvals outrank this file.
+Use this for `/dolpa:arena <task>`, or when `${CLAUDE_SKILL_DIR}/../architecting/SKILL.md` sends a decision here. The line is `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md`. It makes several independent candidates of one artifact, such as a design shape, a spec section, or a research answer, picks a base, and grafts the strongest parts of the others into it. Repository instructions and the user's standing approvals outrank this file.
 
 An explicit `/dolpa:arena` always runs. The line and architecting escalate here on their own only when one attempt would lock in the wrong shape and reversing that later is expensive; otherwise they make the artifact alone, since three candidates cost three times one. The arena touches no product code and adds no file to the repository.
 

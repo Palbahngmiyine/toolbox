@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Teach
 
-Use this for `/dolpa:teach <pull request, diff, path, or subsystem>`. The goal is that the user understands the work well enough to say what changed and why, and to make the merge decision themselves. Teach changes nothing: no edit, commit, or comment. Every run explains first and then quizzes; do not skip the quiz because the user seems to know the area.
+Use this for `/dolpa:teach <pull request, diff, path, or subsystem>`. The goal is that the user understands the work well enough to say what changed and why, and to make the merge decision themselves. Teach changes nothing: no edit, commit, or comment. Repository instructions outrank this skill. Every run explains first and then quizzes; do not skip the quiz because the user seems to know the area.
 
 ## Aim
 

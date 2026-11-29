@@ -10,24 +10,24 @@ Run one work item through a fixed line. Repository instructions and the user's s
 
 ## Commands
 
-Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read its file, with paths relative to this file's directory. After about ten merged items, suggest `/dolpa:outer-loop` once.
+Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, where `<name>` follows `dolpa:`. After about ten merged items, suggest `/dolpa:outer-loop` once.
 
-| Command | Use | File |
-|---|---|---|
-| `/dolpa:dolpa <item>` | One work item through the line | This file |
-| `/dolpa:swarm <work>` | Work too large for one item, run as parallel lanes | `../swarm/SKILL.md` |
-| `/dolpa:architecting <item>` | Fix the shape before code; the Spec state reads it too | `../architecting/SKILL.md` |
-| `/dolpa:arena <task>` | Independent candidates of one artifact, for a choice expensive to reverse | `../arena/SKILL.md` |
-| `/dolpa:teach <target>` | Explain a change, then quiz the user on it | `../teach/SKILL.md` |
-| `/dolpa:research <question>` | An external fact a goal is waiting on; also runs alone | `../research/SKILL.md` |
-| `/dolpa:outer-loop` | Improve the line itself; never during an item | `../outer-loop/SKILL.md` |
+| Command | Use |
+|---|---|
+| `/dolpa:dolpa <item>` | One work item through the line |
+| `/dolpa:swarm <work>` | Work too large for one item, run as parallel lanes |
+| `/dolpa:architecting <item>` | Fix the shape before code; the Spec state reads it too |
+| `/dolpa:arena <task>` | Independent candidates of one artifact, for a choice expensive to reverse |
+| `/dolpa:teach <target>` | Explain a change, then quiz the user on it |
+| `/dolpa:research <question>` | An external fact a goal is waiting on; also runs alone |
+| `/dolpa:outer-loop` | Improve the line itself; never during an item |
 
 ## Line
 
 | State | Work | Exit |
 |---|---|---|
 | Intake | Check the item for acceptance criteria and scope, with a template or script where one exists. An external fact it waits on goes to `/dolpa:research`. | Checkable acceptance criteria and a list of what is out of scope |
-| Spec | Write the requirement, the design note per `../architecting/SKILL.md`, tasks, and failing acceptance tests. | Item ready to implement |
+| Spec | Write the requirement, the design note per `${CLAUDE_SKILL_DIR}/../architecting/SKILL.md`, tasks, and failing acceptance tests. | Item ready to implement |
 | Implement | One task, one fresh session, one branch. | Required local checks pass, PR opened |
 | Verify | CI only. No model. | Every required check is green on the head |
 | Review | One isolated reviewer reads the diff, as Review below sets out. | No blocking finding on the current head |
@@ -51,7 +51,7 @@ Record the state where the item lives, so any session can resume it without earl
 - Never ask a model what a compiler, linter, test, `git`, or `gh` can answer.
 - Keep tool output out of context. Send check output to a file and read the summary; on failure read only the failing section.
 - Do not review a red head. Classify the failure before spending a fix cycle. A failure in code the diff does not touch means a stale base, so update from the base. A flake gets one `gh run rerun <id> --failed`, never a second. Only a failure in the diff's own code is a fix cycle.
-- No fan-out by default. `../arena/SKILL.md` runs only when one attempt would lock in the wrong shape and reversing it later is expensive.
+- No fan-out by default. `${CLAUDE_SKILL_DIR}/../arena/SKILL.md` runs only when one attempt would lock in the wrong shape and reversing it later is expensive.
 - Route by need. Raise the model or effort only after a failed attempt, and say why.
 
   | Work | Model | Effort |
