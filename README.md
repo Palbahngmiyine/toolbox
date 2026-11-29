@@ -24,7 +24,7 @@ claude plugin marketplace add Palbahngmiyine/toolbox
 claude plugin install dolpa@toolbox
 ```
 
-Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다.
+Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 이미 열려 있는 세션은 예전 스킬을 계속 쓰므로, 그 세션에서 `/reload-plugins`를 실행하거나 새 세션을 시작합니다.
 
 설정값은 세션 안에서 `/plugin configure dolpa@toolbox`나 `/config`로 정합니다. 정하지 않은 값은 아래 기본값을 쓰고, 마켓플레이스를 지웠다가 다시 설치하면 정한 값도 사라지므로 다시 정합니다. 값은 `/dolpa:` 명령을 부를 때만 스킬 본문에 들어갑니다.
 
