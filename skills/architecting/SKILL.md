@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Architecting
 
-Use this for `/dolpa:architecting <item>`, and in the Spec state of the line in `../dolpa/SKILL.md`, before writing a design note for work that adds or moves state, a module boundary, or a public interface. A change that stays inside one function needs no design note. Repository instructions and the user's standing approvals outrank this file.
+Use this for `/dolpa:architecting <item>`, and in the Spec state of the line in `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md`, before writing a design note for work that adds or moves state, a module boundary, or a public interface. A change that stays inside one function needs no design note. Repository instructions and the user's standing approvals outrank this file.
 
 The point is to fix the shape before code exists, when changing it costs a few lines of the note instead of a fix cycle.
 
@@ -29,9 +29,9 @@ If only one workable shape exists, write it and say in one line why the other ca
 
 ## Pick
 
-Pick by these tiebreaks in order: each piece of state has one owner, each task has one way to do it, callers need to know least, and the shape is cheapest to reverse. Run the riskiest assumption's command for the winner before writing it down. If it fails, take the other shape or go back to Trace.
+Pick by these tiebreaks in order: each piece of state has one owner, each task has one way to do it, callers need to know least, and the shape is cheapest to reverse. Run the riskiest assumption's command for the winner before writing it down. If it fails, take the other shape or go back to Trace. A choice that falls under the line's Decisions goes to the user as that section says.
 
-Escalate to `../arena/SKILL.md` instead of picking alone only when both hold: the two shapes stay close after the tiebreaks, and reversing the choice after merge is expensive, such as a schema, a public API, or a protocol.
+Escalate to `${CLAUDE_SKILL_DIR}/../arena/SKILL.md` instead of picking alone only when both hold: the two shapes stay close after the tiebreaks, and reversing the choice after merge is expensive, such as a schema, a public API, or a protocol.
 
 ## Record
 

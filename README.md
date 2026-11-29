@@ -24,7 +24,7 @@ claude plugin marketplace add Palbahngmiyine/toolbox
 claude plugin install dolpa@toolbox
 ```
 
-Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 고친 내용을 병합 전에 써 보려면 이 저장소 경로로 `claude plugin marketplace add "$PWD"`를 실행한 뒤 설치합니다.
+Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 고친 내용을 병합 전에 써 보려면 그 브랜치를 새로 클론한 폴더에서 `claude plugin marketplace add "$PWD"`를 실행한 뒤 설치합니다. 경로로 설치하면 git이 추적하지 않는 파일까지 복사되므로, `.claude/worktrees`가 있는 작업 폴더에서는 실행하지 않습니다.
 
 예전에 스킬 디렉터리 링크로 설치했다면 링크를 지웁니다. 남겨 두면 `/dolpa`(링크된 작업 트리)와 `/dolpa:dolpa`(플러그인 복사본)가 함께 보이고 내용이 서로 달라집니다.
 
