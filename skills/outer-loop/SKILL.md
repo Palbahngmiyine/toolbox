@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Outer Loop
 
-Use this for `/dolpa:outer-loop` after about ten merged items, never during an item. It changes the dolpa skills through a branch in the plugin's source repository: a checkout whose top level, from `git rev-parse --show-toplevel`, holds a `.claude-plugin/marketplace.json` that lists `dolpa`. Never edit the product repository or the plugin cache for it. Without such a checkout, write the proposed changes in chat for the user. Repository instructions and the user's standing approvals outrank this skill, and the user merges every change it proposes.
+Use this for `/dolpa:outer-loop` after about ten merged items, never during an item. It changes the dolpa skills through a branch in the plugin's source repository: a checkout where, from its top level per `git rev-parse --show-toplevel`, `jq -e '.plugins[] | select(.name == "dolpa" and .source == "./")' .claude-plugin/marketplace.json >/dev/null && test -f skills/dolpa/SKILL.md` succeeds. A marketplace that only lists dolpa from another source fails it. Never edit the product repository or the plugin cache for it. Without such a checkout, write the proposed changes in chat for the user. Repository instructions and the user's standing approvals outrank this skill, and the user merges every change it proposes.
 
 - Collect from merged pull requests: review findings, fix cycles per item, and every `needs-human` cause.
 - Turn a finding seen twice into a deterministic check such as a lint rule, test, CI step, or hook. Then delete the instruction text it replaces.
