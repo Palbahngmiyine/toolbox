@@ -4,8 +4,8 @@ LLM과 함께 일할 때 필요한 도구를 모아 두는 곳입니다. 에이�
 
 | 경로 | 용도 |
 |---|---|
-| `skills/dolpa` | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 되돌리기 비싼 설계 결정에서만 세 벤더 모델이 따로 설계안을 내고 하나로 합칩니다. |
-| `skills/dolpa-swarm` | 큰 작업 하나를 작은 항목으로 나누고, 서로 겹치지 않는 항목들을 `dolpa`로 동시에 진행한 뒤 하나씩 병합합니다. |
+| `skills/dolpa` | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 되돌리기 비싼 설계 결정에서만 세 벤더 모델이 따로 설계안을 내고 하나로 합칩니다. 모드로 큰 작업의 병렬 진행(`swarm`), 코드 전 설계(`architecting`), 후보 경쟁(`arena`), 변경 설명(`teach`)을 고릅니다. |
+| `skills/research` | 목표가 기다리는 질문만 1차 자료로 답하고, 답·다음 행동·인용을 돌려줍니다. 목표 카드(목표, 기다리는 결정, 질문 1~3개, 전제, 예산)를 먼저 쓰고, 결정과 상관없는 발견은 한 줄로 미뤄 둡니다. 이미 한 리서치를 목표 기준으로 추려 내는 데도 씁니다. 단독으로도, `dolpa` 안에서도 씁니다. |
 | `skills/conventional-commit` | Conventional Commits 형식으로 커밋 메시지를 씁니다. |
 | `skills/fork-pr` | fork에서 upstream으로 PR을 엽니다. |
 | `skills/evening-socratic-journal` | 그날의 에이전트 세션을 문답을 거쳐 일기로 남깁니다. |
@@ -19,9 +19,10 @@ LLM과 함께 일할 때 필요한 도구를 모아 두는 곳입니다. 에이�
 
 ```bash
 ln -s "$PWD/skills/dolpa" ~/.claude/skills/dolpa
+ln -s "$PWD/skills/research" ~/.claude/skills/research
 ```
 
-`dolpa`와 `dolpa-swarm`은 수동 호출 전용입니다. 에이전트가 스스로 부르지 않으므로 `/dolpa <작업>`처럼 직접 입력합니다.
+`dolpa`는 수동 호출 전용입니다. 에이전트가 스스로 부르지 않으므로 `/dolpa <작업>`처럼 직접 입력하고, 모드는 `/dolpa swarm <작업>`처럼 첫 단어로 고릅니다. `/dolpa research`는 `research` 스킬을 부르므로 두 스킬을 함께 링크합니다. 예전 `dolpa-swarm` 링크는 `/dolpa swarm`으로 바뀌었으니 지웁니다.
 
 훅은 `~/.claude/settings.json`에 등록합니다. 경로는 이 저장소를 받은 위치로 바꿉니다.
 

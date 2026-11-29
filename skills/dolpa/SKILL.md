@@ -1,29 +1,39 @@
 ---
 name: dolpa
-description: Take one work item, such as a spec task, an issue, or a plain request, from spec to a merged pull request on a minimal token budget, with deterministic gates first, one independent review per green head, and the user asked only for critical decisions. Invoke with /dolpa. Do not use for explanations, reviews of someone else's PR, or single edits.
+description: Take one work item, such as a spec task, an issue, or a plain request, from spec to a merged pull request on a minimal token budget, with deterministic gates first, one independent review per green head, and the user asked only for critical decisions. Modes add parallel lanes (swarm), design before code (architecting), competing candidates (arena), and explaining a change (teach). Invoke with /dolpa. Do not use for reviews of someone else's PR or single edits.
 disable-model-invocation: true
 ---
 
 # Dolpa
 
-Run one work item through a fixed line. Repository instructions and the user's standing approvals outrank this skill; where they are silent, this skill decides. Without a standing merge approval for the repository, stop at a reviewed, green pull request.
+Run one work item through a fixed line. Repository instructions and the user's standing approvals outrank this skill; where they are silent, this skill decides. Without a standing merge approval for the repository, stop at a reviewed, green pull request. A work item is whatever the repository already tracks: a task in a spec, an issue, or a request made in the conversation. Do not create issues, labels, or tracking files in a repository that does not use them.
 
-A work item is whatever the repository already tracks: a task in a spec, an issue, or a request made in the conversation. Do not create issues, labels, or tracking files in a repository that does not use them.
+## Modes
+
+The first word after `/dolpa` picks the mode; read only the file for the mode in use.
+
+| Invocation | Use | Read |
+|---|---|---|
+| `/dolpa <item>` | One work item through the line | This file |
+| `/dolpa swarm <work>` | Work too large for one item, run as parallel lanes | `references/swarm.md` |
+| `/dolpa architecting <item>` | Fix the shape before code; the Spec state runs it too | `references/architecting.md` |
+| `/dolpa arena <task>` | Independent candidates of one artifact, for a choice expensive to reverse | `references/arena.md` |
+| `/dolpa teach <target>` | Explain a change or subsystem so the user can decide on it | `references/teach.md` |
+| `/dolpa research <question>` | An external fact a goal is waiting on | Run the `research` skill; it also runs alone |
+| `/dolpa outer-loop` | Improve the line itself, after about ten merged items; never during an item | `references/outer-loop.md` |
 
 ## Line
 
 | State | Work | Exit |
 |---|---|---|
-| Intake | Check the item for acceptance criteria and scope, with a template or script where one exists. | Checkable acceptance criteria and a list of what is out of scope |
-| Spec | Write the requirement, design note, tasks, and failing acceptance tests. | Item ready to implement |
+| Intake | Check the item for acceptance criteria and scope, with a template or script where one exists. An external fact it waits on goes to the `research` skill. | Checkable acceptance criteria and a list of what is out of scope |
+| Spec | Write the requirement, the design note per `references/architecting.md`, tasks, and failing acceptance tests. | Item ready to implement |
 | Implement | One task, one fresh session, one branch. | Required local checks pass, PR opened |
 | Verify | CI only. No model. | Every required check is green on the head |
 | Review | One isolated reviewer reads the diff, as Review below sets out. | No blocking finding on the current head |
 | Merge | Merge, delete the branch and its worktree, then check the deployed change. | Check recorded, item marked done |
 
-Record the state where the item lives, so any session can resume it without earlier conversation: the task's status in the spec's task list, labels on an issue (`ready-to-spec`, `ready-to-implement`, `needs-info`, `needs-human`), or the pull request description for a plain request. Scale each state to the item, and skip one that has nothing to do with one line saying why. An item that cannot advance is marked `needs-human` there with the blocker named; continue with other items.
-
-When an item is split across stacked pull requests, the parent item lists each slice in one line with its state, built with `gh pr list` and no model. The user follows that list, not each slice.
+Record the state where the item lives, so any session can resume it without earlier conversation: the task's status in the spec's task list, labels on an issue (`ready-to-spec`, `ready-to-implement`, `needs-info`, `needs-human`), or the pull request description for a plain request. Scale each state to the item, and skip one that has nothing to do with one line saying why. An item that cannot advance is marked `needs-human` there with the blocker named; continue with other items. When an item is split across stacked pull requests, the parent item lists each slice in one line with its state, built with `gh pr list` and no model. The user follows that list, not each slice.
 
 ## Start Conditions
 
@@ -41,7 +51,7 @@ When an item is split across stacked pull requests, the parent item lists each s
 - Never ask a model what a compiler, linter, test, `git`, or `gh` can answer.
 - Keep tool output out of context. Send check output to a file and read the summary; on failure read only the failing section.
 - Do not review a red head. Classify the failure before spending a fix cycle. A failure in code the diff does not touch means a stale base, so update from the base. A flake gets one `gh run rerun <id> --failed`, never a second. Only a failure in the diff's own code is a fix cycle.
-- No fan-out by default. Only when the spec leaves a decision with two or more workable options and reversing it later is expensive, read `references/design-panel.md` and run its three-vendor panel before writing the design note.
+- No fan-out by default. `references/arena.md` runs only when one attempt would lock in the wrong shape and reversing it later is expensive.
 - Route by need. Raise the model or effort only after a failed attempt, and say why.
 
   | Work | Model | Effort |
@@ -84,17 +94,6 @@ These are the pull requests the user reads before merge; for the rest, the comma
 
 ## Evidence
 
-- The pull request description opens with two sentences on what changed and why, and one command the user can run to see it themselves. It then lists up to three decisions made on the user's behalf, each with the alternative and the spec line to change to reverse it.
-- Write the description's prose as sentence pairs: each sentence in the user's language on its own line, its English sentence on the next line, and a blank line between pairs. Keep the same sentence count and order in both, so each pair says one thing. Write the English the way a fluent speaker would say it to a colleague, not word for word, and keep one English term for each technical term. A table cell or list item holds both, the user's language first. When the user's language is English, write it once. Image labels use the user's language. Commands, output, and identifiers are not translated, and each word limit applies per language.
-- Under `## Before and after` (or `## 변경 전후`), it compares one concrete case in both states: the same input or action, and what the user got before and gets now. A table of at most four rows, one per difference, has a before column and an after column that hold the observed value, not an adjective. Below it, a UI change shows the real screen in both states, as a recording when one can be made and screenshots otherwise; capture the before state before the first edit. Any other change gets one drawn image of that case in both states. Draw no `mermaid` diagram anywhere in the description. Read `references/visuals.md` before making either.
-- Under `## How it works` (or `## 동작 원리`), explain the principle in at most 150 words: what the thing is in general terms, how this change uses it, the path one input takes through it, and why it is built this way and not the obvious alternative. State the mechanism, not a metaphor or a file list, and end with the two or three files to open first. Write it from what the session already loaded; start no explorer or second model for it.
-- Under `## Edge cases` (or `## 엣지 케이스`), right after the before and after section, teach the cases where the change does not do what the user would expect, most severe first, five at most. Each has a bold title that states the surprise and four lines: the situation with a real value, what happens, why the mechanism does that, and what to do. Take them from inputs tried or code paths read, not from general advice, and mark one that was not run `NOT_RUN(reason)`. Open the section with one GitHub alert for the case that costs the most: `> [!CAUTION]` when it loses data or cannot be undone, `> [!WARNING]` otherwise. Under `## Not verified` (or `## 확인하지 못한 것`), list each claim that was not checked as `NOT_RUN(reason)` with the command or condition that would check it. Write `None` in a section that is empty.
-- The user reads the spec change, not the code. A correction arrives as a comment on a spec line or acceptance criterion and sends the item back to Spec.
-- The description carries an artifact that settles its claims: the commands run and their actual output, bound to the head commit. A summary or an agent's statement that it works is not an artifact. A change that depends on data adds the result of running it against real data.
+- Write the pull request description per `references/pr-description.md`. The user reads the spec change, not the code; a correction arrives as a comment on a spec line or acceptance criterion and sends the item back to Spec.
 - After the merge, check the change once where it is deployed and record the result on the item before marking it done. If it is not deployed yet, leave the item open.
 - Report each check as `PASS(scope, evidence)`, `FAIL(reason)`, `NOT_RUN(reason)`, or `NOT_APPLICABLE(reason)`. Agreement among agents is not evidence.
-- Update a pull request by adding commits and comments. Do not rewrite its description or history to hide an earlier state.
-
-## Outer Loop
-
-Read `references/outer-loop.md` when asked to improve the line itself, or after about ten merged items. Do not read it during an item.
