@@ -10,7 +10,7 @@ Run one work item through a fixed line. Repository instructions and the user's s
 
 ## Commands
 
-Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, where `<name>` follows `dolpa:`. A file read this way shows `${...}` unreplaced: there, `${CLAUDE_SKILL_DIR}` is that file's own directory, and each `${user_config.KEY}` is the value this file gives, with `claude_model` set to `${user_config.claude_model}`. After about ten merged items, suggest `/dolpa:outer-loop` once.
+Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, where `<name>` follows `dolpa:`. A file read this way shows `${...}` unreplaced: there, `${CLAUDE_SKILL_DIR}` is that file's own directory, and each `${user_config.KEY}` is the value this file gives, with `claude_model` set to `${user_config.claude_model}` and `agy_model` to `${user_config.agy_model}`. After about ten merged items, suggest `/dolpa:outer-loop` once.
 
 | Command | Use |
 |---|---|
@@ -61,7 +61,7 @@ Record the state where the item lives, so any session can resume it without earl
   | Rename, format, conflict merge, log triage | smallest, or a subagent on it | low |
 
 - Wait without spending turns: block once on `gh pr checks <n> --watch --fail-fast >/dev/null`, then read `gh pr checks <n>` once. Cap unattended runs, for example `claude -p --model <m> --effort <e> --max-budget-usd ${user_config.max_budget_usd}`.
-- Stop after three fix cycles on one item. Mark it `needs-human` and report the blocker; do not restart the count.
+- Stop after three fix cycles on one item. Mark it `needs-human` and report the blocker, with a mediator verdict per open finding from `references/mediator.md`; do not restart the count.
 
 ## Review
 
@@ -70,7 +70,7 @@ Record the state where the item lives, so any session can resume it without earl
 - A reviewer that exits non-zero, reports a usage limit, or returns nothing has not reviewed. Do not retry it or wait for it. Move to the next, and name in the description the reviewer that ran and why each earlier one did not. A review bot on the pull request that has not finished is not the review.
 - Its whole input is the base and head commits and the acceptance criteria. Withhold the conversation, the pull request description, the author's summary, test results, and earlier findings, and tell it not to read the pull request or the commit log. Say nothing about what the change fixes or why it is safe.
 - It reports only defects it can show, most severe first, ten at most: file and line, the input or state that fails, and the wrong result. An empty report is a valid result. It does not rerun checks CI ran, and opens files outside the diff only to confirm a suspected defect.
-- Send its output to a file and read only the findings. Answer each with a commit, or with a command and its output showing the failure cannot occur. An opinion does not dismiss a finding. After a fix, start a new reviewer on the range since the reviewed head with the same criteria; do not resume the earlier one.
+- Send its output to a file and read only the findings. Answer each with a commit, or with a command and its output showing the failure cannot occur. An opinion does not dismiss a finding. When neither settles it, or a finding returns after an answer, follow `references/mediator.md`. After a fix, start a new reviewer on the range since the reviewed head with the same criteria; do not resume the earlier one.
 - A review covers a patch, not a commit. When the head changes without a fix, as after a rebase, the review stands only if `git diff <base>...<head> | git patch-id --stable` is unchanged and CI is green on the new head.
 
 ## Acceptance Tests

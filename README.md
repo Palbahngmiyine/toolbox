@@ -30,9 +30,10 @@ Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --ma
 
 | 설정 | 기본값 | 쓰는 곳 |
 |---|---|---|
-| `allowed_vendors` | `claude,codex,gemini,cursor-agent` | 저장소 코드를 읽어도 되는 CLI입니다. 빠진 벤더는 리뷰와 arena에서 부르지 않습니다. |
+| `allowed_vendors` | `claude,codex,gemini,agy,cursor-agent` | 저장소 코드를 읽어도 되는 CLI입니다. 빠진 벤더는 리뷰, arena, 중재에서 부르지 않습니다. 이 값을 이미 저장했다면 `agy`가 없으니 직접 더합니다. |
 | `review_order` | `codex,gemini,cursor-agent` | 독립 리뷰에 다른 벤더 CLI를 시도하는 순서입니다. |
 | `claude_model`, `codex_model`, `gemini_model` | `default` | codex와 gemini는 리뷰와 arena에서, claude는 arena 자리에서 넘기는 모델입니다. 작업자 모델은 dolpa의 모델 표를 따릅니다. `default`면 모델 플래그를 빼서 CLI 자체 기본값을 씁니다. |
+| `agy_model` | `default` | 작성자와 리뷰어가 합의하지 못한 발견을 agy가 중재할 때 넘기는 모델입니다. |
 | `max_budget_usd` | `5` | swarm 작업자와 arena의 `claude -p --max-budget-usd` 값입니다. |
 
 예전에 스킬 디렉터리 링크로 설치했다면, `ls -l ~/.claude/skills`로 두 링크가 이 저장소를 가리키는지 확인한 뒤 지웁니다. 남겨 두면 `/dolpa`(링크된 작업 트리)와 `/dolpa:dolpa`(플러그인 복사본)가 함께 보이고 내용이 서로 달라집니다.
