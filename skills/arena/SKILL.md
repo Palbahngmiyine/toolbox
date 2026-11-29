@@ -18,7 +18,7 @@ Each of Claude, OpenAI, and Google that `${user_config.allowed_vendors}` lists (
 |---|---|
 | Candidate | Each allowed vendor, one seat each |
 | Synthesizer | This session. It frames, reads, decides, and grafts. |
-| Judge | The allowed vendor that is neither this session's nor the first allowed vendor in `${user_config.review_order}`, which the line's Review tries first. With a Claude session and `codex` first, Gemini judges. With no such vendor, a fresh process on another model of an allowed vendor judges. |
+| Judge | The allowed vendor that is neither this session's nor the line's first reviewer: the first vendor in `${user_config.review_order}` that is allowed and is not this session's. With a Claude session and `codex` first, Gemini judges. With no such vendor, a fresh process on another model of an allowed vendor judges. |
 | Reviewer | Unchanged, as the line's Review sets out |
 
 ## Frame
