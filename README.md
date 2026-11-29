@@ -4,7 +4,7 @@ LLM과 함께 일할 때 필요한 도구를 모아 두는 곳입니다. 에이�
 
 | 경로 | 용도 |
 |---|---|
-| `dolpa` 플러그인 | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 명령은 `/dolpa:dolpa`(작업 하나), `/dolpa:swarm`(큰 작업의 병렬 진행), `/dolpa:architecting`(코드 전 설계), `/dolpa:arena`(세 벤더 후보 경쟁), `/dolpa:teach`(변경 설명과 퀴즈), `/dolpa:research`(목표가 기다리는 질문만 1차 자료로 답함, 단독 사용 가능), `/dolpa:outer-loop`(라인 자체 개선)입니다. 스킬 파일은 `skills/` 아래 같은 이름의 폴더에 있습니다. |
+| `dolpa` 플러그인 | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 명령은 `/dolpa:deliver`(작업 하나), `/dolpa:parallel`(큰 작업의 병렬 진행), `/dolpa:design`(코드 전 설계), `/dolpa:compete`(세 벤더 후보 경쟁), `/dolpa:teach`(변경 설명과 퀴즈), `/dolpa:research`(목표가 기다리는 질문만 1차 자료로 답함, 단독 사용 가능), `/dolpa:improve`(라인 자체 개선)입니다. 스킬 파일은 `skills/` 아래 같은 이름의 폴더에 있습니다. |
 | `skills/conventional-commit` | Conventional Commits 형식으로 커밋 메시지를 씁니다. |
 | `skills/fork-pr` | fork에서 upstream으로 PR을 엽니다. |
 | `skills/evening-socratic-journal` | 그날의 에이전트 세션을 문답을 거쳐 일기로 남깁니다. |
@@ -14,7 +14,7 @@ LLM과 함께 일할 때 필요한 도구를 모아 두는 곳입니다. 에이�
 
 ## 설치
 
-`dolpa`는 플러그인으로 설치합니다. 설치하면 `/dolpa:swarm`처럼 `dolpa:` 뒤에 명령 이름을 붙여 부릅니다.
+`dolpa`는 플러그인으로 설치합니다. 설치하면 `/dolpa:parallel`처럼 `dolpa:` 뒤에 명령 이름을 붙여 부릅니다.
 
 ```bash
 claude plugin marketplace add Palbahngmiyine/toolbox
@@ -30,13 +30,13 @@ Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --ma
 
 | 설정 | 기본값 | 쓰는 곳 |
 |---|---|---|
-| `allowed_vendors` | `claude,codex,gemini,agy,cursor-agent` | 저장소 코드를 읽어도 되는 CLI입니다. 빠진 벤더는 리뷰, arena, 중재에서 부르지 않습니다. 이 값을 이미 저장했다면 `agy`가 없으니 직접 더합니다. |
+| `allowed_vendors` | `claude,codex,gemini,agy,cursor-agent` | 저장소 코드를 읽어도 되는 CLI입니다. 빠진 벤더는 리뷰, compete, 중재에서 부르지 않습니다. 이 값을 이미 저장했다면 `agy`가 없으니 직접 더합니다. |
 | `review_order` | `codex,gemini,cursor-agent` | 독립 리뷰에 다른 벤더 CLI를 시도하는 순서입니다. |
-| `claude_model`, `codex_model`, `gemini_model` | `default` | codex와 gemini는 리뷰와 arena에서, claude는 arena 자리에서 넘기는 모델입니다. 작업자 모델은 dolpa의 모델 표를 따릅니다. `default`면 모델 플래그를 빼서 CLI 자체 기본값을 씁니다. |
+| `claude_model`, `codex_model`, `gemini_model` | `default` | codex와 gemini는 리뷰와 compete에서, claude는 compete 자리에서 넘기는 모델입니다. 작업자 모델은 dolpa의 모델 표를 따릅니다. `default`면 모델 플래그를 빼서 CLI 자체 기본값을 씁니다. |
 | `agy_model` | `default` | 작성자와 리뷰어가 합의하지 못한 발견을 agy가 중재할 때 넘기는 모델입니다. |
-| `max_budget_usd` | `5` | swarm 작업자와 arena의 `claude -p --max-budget-usd` 값입니다. |
+| `max_budget_usd` | `5` | parallel 작업자와 compete의 `claude -p --max-budget-usd` 값입니다. |
 
-예전에 스킬 디렉터리 링크로 설치했다면, `ls -l ~/.claude/skills`로 두 링크가 이 저장소를 가리키는지 확인한 뒤 지웁니다. 남겨 두면 `/dolpa`(링크된 작업 트리)와 `/dolpa:dolpa`(플러그인 복사본)가 함께 보이고 내용이 서로 달라집니다.
+예전에 스킬 디렉터리 링크로 설치했다면, `ls -l ~/.claude/skills`로 두 링크가 이 저장소를 가리키는지 확인한 뒤 지웁니다. 남겨 두면 `/dolpa`(링크된 작업 트리)와 `/dolpa:deliver`(플러그인 복사본)가 함께 보이고 내용이 서로 달라집니다.
 
 ```bash
 rm ~/.claude/skills/dolpa ~/.claude/skills/dolpa-swarm

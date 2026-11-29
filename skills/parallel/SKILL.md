@@ -1,14 +1,14 @@
 ---
-name: swarm
-description: Run work too large for one dolpa item as parallel lanes of items that never touch the same paths, each through the dolpa line, then land them in order. Invoke with /dolpa:swarm. Not for one item or for several answers to one decision.
+name: parallel
+description: Run work too large for one dolpa item as parallel lanes of items that never touch the same paths, each through the dolpa line, then land them in order. Invoke with /dolpa:parallel. Not for one item or for several answers to one decision.
 disable-model-invocation: true
 ---
 
-# Swarm
+# Parallel
 
-Use this for `/dolpa:swarm <work>`: one piece of work too large for one item. Do not use it for a single item or for gathering several answers to one decision; that is `/dolpa:arena`.
+Use this for `/dolpa:parallel <work>`: one piece of work too large for one item. Do not use it for a single item or for gathering several answers to one decision; that is `/dolpa:compete`.
 
-Run many items of the work through the line in `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md` at once. Each worker follows the line up to a reviewed, green head; this file decides what runs when and lands the results. Repository instructions and the user's standing approvals outrank both.
+Run many items of the work through the line in `${CLAUDE_SKILL_DIR}/../deliver/SKILL.md` at once. Each worker follows the line up to a reviewed, green head; this file decides what runs when and lands the results. Repository instructions and the user's standing approvals outrank both.
 
 Parallel work does not lower what an item costs. It shortens the wait, and every conflict, duplicate, or rebase it causes is paid for twice. Prefer fewer lanes that never collide over more lanes that do.
 
@@ -23,7 +23,7 @@ Parallel work does not lower what an item costs. It shortens the wait, and every
 
 Do this once, on the strongest model, before any worker starts.
 
-- Write the spec for the whole work, then cut it into items that each pass Intake and the line's size limit. Settle a decision that spans items with `${CLAUDE_SKILL_DIR}/../architecting/SKILL.md` before cutting.
+- Write the spec for the whole work, then cut it into items that each pass Intake and the line's size limit. Settle a decision that spans items with `${CLAUDE_SKILL_DIR}/../design/SKILL.md` before cutting.
 - Record the items where the repository already tracks work, such as the spec's task list or sub-issues. Each item names the paths it may change and the items it depends on. A worker that needs a path outside its list stops and reports; it does not edit that path.
 - Give a file that many items must touch, such as registration, routing, schema, or a lock file, to one item scheduled before the others.
 - Branch items from the base branch. Stack an item on another only when it needs code that is not merged yet.
@@ -41,7 +41,7 @@ A lane is a chain of items in which each depends on the one before. Items in a l
 ## Run
 
 - Run a pilot first: one item alone through the whole line, landed where merging is approved. Correct the item size, the path lists, and the brief from what it shows before starting a second lane.
-- A worker is a headless session whose whole brief is `/dolpa:dolpa <item> stop at a reviewed, green head; the coordinator merges`, which loads the line with its paths and settings filled in. Do not use a subagent as a worker: it can only read the file, where they stay unreplaced. Do not paste the plan or another item's result into the brief.
+- A worker is a headless session whose whole brief is `/dolpa:deliver <item> stop at a reviewed, green head; the coordinator merges`, which loads the line with its paths and settings filled in. Do not use a subagent as a worker: it can only read the file, where they stay unreplaced. Do not paste the plan or another item's result into the brief.
 - Start workers in the background, for example `claude -p --worktree <item> --permission-mode <mode> --model <m> --max-budget-usd ${user_config.max_budget_usd} "<brief>"`, where `<mode>` is the one the user approved for unattended runs; a worker cannot answer a permission prompt, so with no approved mode ask the user once before starting. One worktree holds one item.
 - Wait on completion notices or `gh pr checks <n> --watch`. Do not poll, and do not read a worker's output while it runs.
 - A worker ends with at most five lines: item, pull request, state, blocker. Take everything else from `gh pr view <n> --json state,mergeable,statusCheckRollup,labels`.
@@ -61,7 +61,7 @@ A lane is a chain of items in which each depends on the one before. Items in a l
 ## Stop
 
 - An item that reaches a decision listed in the line's Decisions is marked `needs-human`. Its lane stops; other lanes continue.
-- Stop the whole swarm when the base branch is red, when two items in a row fail for the same cause, or when the budget the user set is spent.
+- Stop the whole parallel run when the base branch is red, when two items in a row fail for the same cause, or when the budget the user set is spent.
 - Do not restart a stopped item in another lane to get around its block.
 
 ## Report
