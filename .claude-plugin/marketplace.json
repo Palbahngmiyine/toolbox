@@ -22,8 +22,8 @@
         "allowed_vendors": {
           "type": "string",
           "title": "Vendors that may read the code",
-          "description": "Comma-separated CLIs that may read the repository for review and arena: claude, codex, gemini, cursor-agent. Remove any vendor the code must not reach.",
-          "default": "claude,codex,gemini,cursor-agent"
+          "description": "Comma-separated CLIs that may read the repository for review, arena, and mediation: claude, codex, gemini, agy, cursor-agent. Remove any vendor the code must not reach.",
+          "default": "claude,codex,gemini,agy,cursor-agent"
         },
         "review_order": {
           "type": "string",
@@ -47,6 +47,12 @@
           "type": "string",
           "title": "Gemini model",
           "description": "Value for gemini -m in review and arena. 'default' leaves the flag out so the CLI uses its own default.",
+          "default": "default"
+        },
+        "agy_model": {
+          "type": "string",
+          "title": "agy model",
+          "description": "Value for agy --model when agy mediates a finding that Claude and the reviewer cannot settle. 'default' leaves the flag out.",
           "default": "default"
         },
         "max_budget_usd": {
