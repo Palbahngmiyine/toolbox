@@ -1,6 +1,6 @@
 ---
 name: arena
-description: Have three vendor CLIs each write one read-only artifact, such as a design, a spec section, or a research answer, judge them blind, and graft the strongest parts into one base. Invoke with /dolpa:arena. Not for product code.
+description: Have up to three vendor CLIs each write one read-only artifact, such as a design, a spec section, or a research answer, judge them blind, and graft the strongest parts into one base. Invoke with /dolpa:arena. Not for product code.
 disable-model-invocation: true
 ---
 
@@ -12,13 +12,13 @@ An explicit `/dolpa:arena` always runs. The line and architecting escalate here 
 
 ## Seats
 
-Three vendors, such as Claude, OpenAI, and Google, each write one candidate. After that each vendor takes a different role, so use stays even and the judge and the reviewer never share a vendor with this session:
+Each of Claude, OpenAI, and Google that `${user_config.allowed_vendors}` lists (`claude`, `codex`, `gemini`) writes one candidate; a vendor not listed gets no seat and never reads the code. After that each vendor takes a different role, so use stays even and the judge and the reviewer never share a vendor with this session:
 
 | Role | Who |
 |---|---|
-| Candidate | All three vendors, one seat each |
+| Candidate | Each allowed vendor, one seat each |
 | Synthesizer | This session. It frames, reads, decides, and grafts. |
-| Judge | The vendor that is neither this session's nor the one the line's Review will try first. With a Claude session and `codex review` first, Gemini judges. |
+| Judge | The allowed vendor that is neither this session's nor the one the line's Review will try first. With a Claude session and `codex review` first, Gemini judges. With no such vendor, a fresh process on another model of an allowed vendor judges. |
 | Reviewer | Unchanged, as the line's Review sets out |
 
 ## Frame
@@ -32,11 +32,11 @@ Write the rubric apart from the brief, and do not show it to candidates: three t
 
 ## Fan out
 
-Start all three at once, read-only, each writing to its own file outside the repository, with the strongest model and high effort per the line's routing table:
+Start every allowed seat at once, read-only, each writing to its own file outside the repository. A model value of `default` means leaving that flag out:
 
-- `claude -p --permission-mode plan --model <m> --effort high --max-budget-usd <n> "$BRIEF" > claude.md`
-- `codex exec -s read-only -m <m> -o codex.md "$BRIEF"`
-- `gemini -p "$BRIEF" --approval-mode plan -m <m> > gemini.md`
+- `claude -p --permission-mode plan --model ${user_config.claude_model} --effort high --max-budget-usd ${user_config.max_budget_usd} "$BRIEF" > claude.md`
+- `codex exec -s read-only -m ${user_config.codex_model} -o codex.md "$BRIEF"`
+- `gemini -p "$BRIEF" --approval-mode plan -m ${user_config.gemini_model} > gemini.md`
 
 A seat that exits non-zero, reports a usage limit, or returns nothing has not answered: do not retry or wait, as in the line's Review. Two answers still make an arena. With fewer, make the artifact alone and record why the arena did not run.
 

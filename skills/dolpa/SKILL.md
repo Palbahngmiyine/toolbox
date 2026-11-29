@@ -60,13 +60,13 @@ Record the state where the item lives, so any session can resume it without earl
   | Implementation, review | mid-tier | medium |
   | Rename, format, conflict merge, log triage | smallest, or a subagent on it | low |
 
-- Wait without spending turns: block once on `gh pr checks <n> --watch --fail-fast >/dev/null`, then read `gh pr checks <n>` once. Cap unattended runs, for example `claude -p --model <m> --effort <e> --max-budget-usd <n>`.
+- Wait without spending turns: block once on `gh pr checks <n> --watch --fail-fast >/dev/null`, then read `gh pr checks <n>` once. Cap unattended runs, for example `claude -p --model <m> --effort <e> --max-budget-usd ${user_config.max_budget_usd}`.
 - Stop after three fix cycles on one item. Mark it `needs-human` and report the blocker; do not restart the count.
 
 ## Review
 
 - The reviewer is a separate process or a fresh subagent working in a checkout of the head with no uncommitted changes. Never a fork or a continuation of the authoring session. One completed review per head.
-- Take the first reviewer that works, in this order: another vendor's CLI, such as `codex review --base <branch>`, then `gemini -p` or `cursor-agent -p`; the author's vendor on a different model, such as `claude -p --model <other>`; the author's own model in a fresh process. A different vendor is preferred, not required. The isolation rules below hold for every one of them.
+- Take the first reviewer that works, in this order: other vendors' CLIs in the order `${user_config.review_order}`, skipping any not in `${user_config.allowed_vendors}`: `codex review --base <branch> -c model="${user_config.codex_model}"`, `gemini -p -m ${user_config.gemini_model}`, or `cursor-agent -p`; then the author's vendor on a different model, such as `claude -p --model <other>`; then the author's own model in a fresh process. A model value of `default` means leaving that flag out. A different vendor is preferred, not required. The isolation rules below hold for every one of them.
 - A reviewer that exits non-zero, reports a usage limit, or returns nothing has not reviewed. Do not retry it or wait for it. Move to the next, and name in the description the reviewer that ran and why each earlier one did not. A review bot on the pull request that has not finished is not the review.
 - Its whole input is the base and head commits and the acceptance criteria. Withhold the conversation, the pull request description, the author's summary, test results, and earlier findings, and tell it not to read the pull request or the commit log. Say nothing about what the change fixes or why it is safe.
 - It reports only defects it can show, most severe first, ten at most: file and line, the input or state that fails, and the wrong result. An empty report is a valid result. It does not rerun checks CI ran, and opens files outside the diff only to confirm a suspected defect.

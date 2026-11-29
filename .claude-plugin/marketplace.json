@@ -17,7 +17,46 @@
         "./skills/teach",
         "./skills/research",
         "./skills/outer-loop"
-      ]
+      ],
+      "userConfig": {
+        "allowed_vendors": {
+          "type": "string",
+          "title": "Vendors that may read the code",
+          "description": "Comma-separated CLIs that may read the repository for review and arena: claude, codex, gemini, cursor-agent. Remove any vendor the code must not reach.",
+          "default": "claude,codex,gemini,cursor-agent"
+        },
+        "review_order": {
+          "type": "string",
+          "title": "Reviewer order",
+          "description": "Comma-separated order in which other vendors' CLIs are tried for the independent review. A vendor missing from allowed_vendors is skipped.",
+          "default": "codex,gemini,cursor-agent"
+        },
+        "claude_model": {
+          "type": "string",
+          "title": "Claude model",
+          "description": "Value for claude --model in arena seats and unattended runs, such as opus. 'default' leaves the flag out.",
+          "default": "default"
+        },
+        "codex_model": {
+          "type": "string",
+          "title": "Codex model",
+          "description": "Value for codex -m in review and arena. 'default' leaves the flag out so the CLI uses its own default.",
+          "default": "default"
+        },
+        "gemini_model": {
+          "type": "string",
+          "title": "Gemini model",
+          "description": "Value for gemini -m in review and arena. 'default' leaves the flag out so the CLI uses its own default.",
+          "default": "default"
+        },
+        "max_budget_usd": {
+          "type": "number",
+          "title": "Budget per unattended run (USD)",
+          "description": "Passed to claude -p --max-budget-usd for swarm workers and arena seats.",
+          "default": 5,
+          "min": 0.5
+        }
+      }
     }
   ]
 }
