@@ -1,6 +1,12 @@
+---
+name: teach
+description: Explain a change or subsystem from its code and its record so the user can make the merge decision. Invoke with /dolpa:teach. Not for writing or changing code.
+disable-model-invocation: true
+---
+
 # Teach
 
-Read this for `/dolpa teach <pull request, diff, path, or subsystem>`. The goal is that the user understands the work well enough to say what changed and why, and to make the merge decision themselves. Teach changes nothing: no edit, commit, or comment.
+Use this for `/dolpa:teach <pull request, diff, path, or subsystem>`. The goal is that the user understands the work well enough to say what changed and why, and to make the merge decision themselves. Teach changes nothing: no edit, commit, or comment.
 
 ## Aim
 
