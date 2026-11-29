@@ -1,0 +1,23 @@
+{
+  "name": "toolbox",
+  "description": "Reusable skills and hooks for working with LLM agents.",
+  "owner": {
+    "name": "Palbahngmiyine"
+  },
+  "plugins": [
+    {
+      "name": "dolpa",
+      "source": "./",
+      "description": "Take one work item from spec to a merged pull request on a minimal token budget, with commands for parallel lanes, design before code, competing candidates, explaining a change with a quiz, goal-bound research, and improving the line.",
+      "skills": [
+        "./skills/dolpa",
+        "./skills/swarm",
+        "./skills/architecting",
+        "./skills/arena",
+        "./skills/teach",
+        "./skills/research",
+        "./skills/outer-loop"
+      ]
+    }
+  ]
+}

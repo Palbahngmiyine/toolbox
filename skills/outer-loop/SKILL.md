@@ -1,6 +1,12 @@
+---
+name: outer-loop
+description: Improve the dolpa line itself from merged pull requests: turn repeated findings into checks and drop what nothing triggered. Invoke with /dolpa:outer-loop after about ten merged items.
+disable-model-invocation: true
+---
+
 # Outer Loop
 
-This changes the line, not the product.
+Use this for `/dolpa:outer-loop` after about ten merged items, never during an item. It changes the line in `../dolpa/SKILL.md` and its sibling skills, not the product.
 
 - Collect from merged pull requests: review findings, fix cycles per item, and every `needs-human` cause.
 - Turn a finding seen twice into a deterministic check such as a lint rule, test, CI step, or hook. Then delete the instruction text it replaces.

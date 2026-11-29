@@ -4,8 +4,7 @@ LLM과 함께 일할 때 필요한 도구를 모아 두는 곳입니다. 에이�
 
 | 경로 | 용도 |
 |---|---|
-| `skills/dolpa` | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 되돌리기 비싼 설계 결정에서만 세 벤더 모델이 따로 설계안을 내고 하나로 합칩니다. 모드로 큰 작업의 병렬 진행(`swarm`), 코드 전 설계(`architecting`), 후보 경쟁(`arena`), 변경 설명(`teach`)을 고릅니다. |
-| `skills/research` | 목표가 기다리는 질문만 1차 자료로 답하고, 답·다음 행동·인용을 돌려줍니다. 목표 카드(목표, 기다리는 결정, 질문 1~3개, 전제, 예산)를 먼저 쓰고, 결정과 상관없는 발견은 한 줄로 미뤄 둡니다. 이미 한 리서치를 목표 기준으로 추려 내는 데도 씁니다. 단독으로도, `dolpa` 안에서도 씁니다. |
+| `dolpa` 플러그인 | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 명령은 `/dolpa:dolpa`(작업 하나), `/dolpa:swarm`(큰 작업의 병렬 진행), `/dolpa:architecting`(코드 전 설계), `/dolpa:arena`(세 벤더 후보 경쟁), `/dolpa:teach`(변경 설명과 퀴즈), `/dolpa:research`(목표가 기다리는 질문만 1차 자료로 답함, 단독 사용 가능), `/dolpa:outer-loop`(라인 자체 개선)입니다. 스킬 파일은 `skills/` 아래 같은 이름의 폴더에 있습니다. |
 | `skills/conventional-commit` | Conventional Commits 형식으로 커밋 메시지를 씁니다. |
 | `skills/fork-pr` | fork에서 upstream으로 PR을 엽니다. |
 | `skills/evening-socratic-journal` | 그날의 에이전트 세션을 문답을 거쳐 일기로 남깁니다. |
@@ -15,14 +14,29 @@ LLM과 함께 일할 때 필요한 도구를 모아 두는 곳입니다. 에이�
 
 ## 설치
 
-스킬은 에이전트의 스킬 디렉터리에 링크합니다.
+`dolpa`는 플러그인으로 설치합니다. 설치하면 `/dolpa:swarm`처럼 `dolpa:` 뒤에 명령 이름을 붙여 부릅니다.
 
 ```bash
-ln -s "$PWD/skills/dolpa" ~/.claude/skills/dolpa
-ln -s "$PWD/skills/research" ~/.claude/skills/research
+claude plugin marketplace add Palbahngmiyine/toolbox
 ```
 
-`dolpa`는 수동 호출 전용입니다. 에이전트가 스스로 부르지 않으므로 `/dolpa <작업>`처럼 직접 입력하고, 모드는 `/dolpa swarm <작업>`처럼 첫 단어로 고릅니다. `/dolpa research`는 `research` 스킬을 부르므로 두 스킬을 함께 링크합니다. 예전 `dolpa-swarm` 링크는 `/dolpa swarm`으로 바뀌었으니 지웁니다.
+```bash
+claude plugin install dolpa@toolbox
+```
+
+Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 고친 내용을 병합 전에 써 보려면 이 저장소 경로로 `claude plugin marketplace add "$PWD"`를 실행한 뒤 설치합니다.
+
+예전에 스킬 디렉터리 링크로 설치했다면 링크를 지웁니다. 남겨 두면 `/dolpa`(링크된 작업 트리)와 `/dolpa:dolpa`(플러그인 복사본)가 함께 보이고 내용이 서로 달라집니다.
+
+```bash
+rm -f ~/.claude/skills/dolpa ~/.claude/skills/dolpa-swarm ~/.claude/skills/research
+```
+
+나머지 스킬은 에이전트의 스킬 디렉터리에 링크합니다.
+
+```bash
+ln -s "$PWD/skills/fork-pr" ~/.claude/skills/fork-pr
+```
 
 훅은 `~/.claude/settings.json`에 등록합니다. 경로는 이 저장소를 받은 위치로 바꿉니다.
 

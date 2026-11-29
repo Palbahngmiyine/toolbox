@@ -1,8 +1,14 @@
+---
+name: arena
+description: Have three vendor CLIs each write one read-only artifact, such as a design, a spec section, or a research answer, judge them blind, and graft the strongest parts into one base. Invoke with /dolpa:arena. Not for product code.
+disable-model-invocation: true
+---
+
 # Arena
 
-Read this for `/dolpa arena <task>`, or when `references/architecting.md` sends a decision here. It makes several independent candidates of one artifact, such as a design shape, a spec section, or a research answer, picks a base, and grafts the strongest parts of the others into it. Repository instructions and the user's standing approvals outrank this file.
+Use this for `/dolpa:arena <task>`, or when `../architecting/SKILL.md` sends a decision here. Paths are relative to this file's directory, and the line is `../dolpa/SKILL.md`. It makes several independent candidates of one artifact, such as a design shape, a spec section, or a research answer, picks a base, and grafts the strongest parts of the others into it. Repository instructions and the user's standing approvals outrank this file.
 
-An explicit `/dolpa arena` always runs. The line and architecting escalate here on their own only when one attempt would lock in the wrong shape and reversing that later is expensive; otherwise they make the artifact alone, since three candidates cost three times one. The arena touches no product code and adds no file to the repository.
+An explicit `/dolpa:arena` always runs. The line and architecting escalate here on their own only when one attempt would lock in the wrong shape and reversing that later is expensive; otherwise they make the artifact alone, since three candidates cost three times one. The arena touches no product code and adds no file to the repository.
 
 ## Seats
 
@@ -12,8 +18,8 @@ Three vendors, such as Claude, OpenAI, and Google, each write one candidate. Aft
 |---|---|
 | Candidate | All three vendors, one seat each |
 | Synthesizer | This session. It frames, reads, decides, and grafts. |
-| Judge | The vendor that is neither this session's nor the one `SKILL.md` Review will try first. With a Claude session and `codex review` first, Gemini judges. |
-| Reviewer | Unchanged, as `SKILL.md` Review sets out |
+| Judge | The vendor that is neither this session's nor the one the line's Review will try first. With a Claude session and `codex review` first, Gemini judges. |
+| Reviewer | Unchanged, as the line's Review sets out |
 
 ## Frame
 
@@ -26,13 +32,13 @@ Write the rubric apart from the brief, and do not show it to candidates: three t
 
 ## Fan out
 
-Start all three at once, read-only, each writing to its own file outside the repository, with the strongest model and high effort per the routing table in `SKILL.md`:
+Start all three at once, read-only, each writing to its own file outside the repository, with the strongest model and high effort per the line's routing table:
 
 - `claude -p --permission-mode plan --model <m> --effort high --max-budget-usd <n> "$BRIEF" > claude.md`
 - `codex exec -s read-only -m <m> -o codex.md "$BRIEF"`
 - `gemini -p "$BRIEF" --approval-mode plan -m <m> > gemini.md`
 
-A seat that exits non-zero, reports a usage limit, or returns nothing has not answered: do not retry or wait, as in `SKILL.md` Review. Two answers still make an arena. With fewer, make the artifact alone and record why the arena did not run.
+A seat that exits non-zero, reports a usage limit, or returns nothing has not answered: do not retry or wait, as in the line's Review. Two answers still make an arena. With fewer, make the artifact alone and record why the arena did not run.
 
 ## Converge or Judge
 

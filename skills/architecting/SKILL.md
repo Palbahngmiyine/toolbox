@@ -1,6 +1,12 @@
+---
+name: architecting
+description: Fix the shape of work that adds or moves state, a module boundary, or a public interface before any code: trace state owners, sketch two shapes, pick by tiebreaks, and record the loser. Invoke with /dolpa:architecting; the dolpa line's Spec state reads it too.
+disable-model-invocation: true
+---
+
 # Architecting
 
-Read this in the Spec state, or for `/dolpa architecting <item>`, before writing a design note for work that adds or moves state, a module boundary, or a public interface. A change that stays inside one function needs no design note. Repository instructions and the user's standing approvals outrank this file.
+Use this for `/dolpa:architecting <item>`, and in the Spec state of the line in `../dolpa/SKILL.md`, before writing a design note for work that adds or moves state, a module boundary, or a public interface. A change that stays inside one function needs no design note. Repository instructions and the user's standing approvals outrank this file.
 
 The point is to fix the shape before code exists, when changing it costs a few lines of the note instead of a fix cycle.
 
@@ -8,7 +14,7 @@ The point is to fix the shape before code exists, when changing it costs a few l
 
 - List every module, process, table, and external system the change touches, each with the one file or command that shows it. Find them by search from the item's named files; do not read whole directories.
 - Name each piece of state the change reads or writes and who owns it today.
-- An external fact the design depends on, such as how a third-party API behaves or what a version supports, goes to the `research` skill first. Do not design on a remembered fact.
+- An external fact the design depends on, such as how a third-party API behaves or what a version supports, goes to `/dolpa:research` first. Do not design on a remembered fact.
 
 ## Sketch
 
@@ -25,7 +31,7 @@ If only one workable shape exists, write it and say in one line why the other ca
 
 Pick by these tiebreaks in order: each piece of state has one owner, each task has one way to do it, callers need to know least, and the shape is cheapest to reverse. Run the riskiest assumption's command for the winner before writing it down. If it fails, take the other shape or go back to Trace.
 
-Escalate to `references/arena.md` instead of picking alone only when both hold: the two shapes stay close after the tiebreaks, and reversing the choice after merge is expensive, such as a schema, a public API, or a protocol.
+Escalate to `../arena/SKILL.md` instead of picking alone only when both hold: the two shapes stay close after the tiebreaks, and reversing the choice after merge is expensive, such as a schema, a public API, or a protocol.
 
 ## Record
 
