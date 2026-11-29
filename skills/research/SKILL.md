@@ -19,7 +19,7 @@ Write this before any reading and show it to the user in five lines or fewer:
 - **Premises:** what the request takes for granted, such as "this version supports X" or "what I already know covers this".
 - **Budget:** the user's limit, else about ten primary sources.
 
-Fill what the conversation already says; ask once, in one message, only for what is missing. If no decision or action waits on the answer, say so and stop. When the goal is to learn or practice something, research does not replace the practice: answer only what blocks the next practice step.
+Fill what the conversation already says; ask once, in one message, only for what is missing. If no decision or action waits on the answer, say so and stop. If an earlier run for this goal left a next action that was not taken, say so first and ask whether to take it instead of reading more. When the goal is to learn or practice something, research does not replace the practice: answer only what blocks the next practice step.
 
 Check the premises first, cheapest first, including the user's own records when the conversation or repository has them. A premise that fails is reported before anything else, and the questions are rewritten from it.
 
@@ -33,7 +33,7 @@ Check the premises first, cheapest first, including the user's own records when 
 
 ## Check
 
-- Open two citations at random. Each must land on the thing itself, a documentation section or a source line, not on a summary of it. A citation that fails removes its claim or marks it unverified.
+- This session, not the reader, opens two citations at random. Each must land on the thing itself, a documentation section or a source line, not on a summary of it. A citation that fails removes its claim or marks it unverified.
 - Label each claim as stated by the source, observed by running something, or inferred. Report conflicting sources side by side with their versions; do not average them.
 
 ## Output

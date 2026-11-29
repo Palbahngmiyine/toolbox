@@ -10,7 +10,7 @@ Run one work item through a fixed line. Repository instructions and the user's s
 
 ## Modes
 
-The first word after `/dolpa` picks the mode; read only the file for the mode in use.
+The first word after `/dolpa` picks the mode; read only the file for the mode in use. After about ten merged items, suggest `/dolpa outer-loop` once.
 
 | Invocation | Use | Read |
 |---|---|---|
