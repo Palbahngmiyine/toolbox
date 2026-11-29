@@ -42,7 +42,7 @@ A lane is a chain of items in which each depends on the one before. Items in a l
 
 - Run a pilot first: one item alone through the whole line, landed where merging is approved. Correct the item size, the path lists, and the brief from what it shows before starting a second lane.
 - A worker's brief is one line. A headless session gets `/dolpa:dolpa <item>`. A subagent cannot invoke the skill by name, so it gets the item and the absolute path `${CLAUDE_SKILL_DIR}/../dolpa/SKILL.md` to read. Do not paste the plan or another item's result into it.
-- Start workers in the background, for example `claude -p --worktree <item> --model <m> --max-budget-usd <n> "/dolpa:dolpa <item>"`, or as subagents with worktree isolation. One worktree holds one item.
+- Start workers in the background, for example `claude -p --worktree <item> --model <m> --max-budget-usd ${user_config.max_budget_usd} "/dolpa:dolpa <item>"`, or as subagents with worktree isolation. One worktree holds one item.
 - Wait on completion notices or `gh pr checks <n> --watch`. Do not poll, and do not read a worker's output while it runs.
 - A worker ends with at most five lines: item, pull request, state, blocker. Take everything else from `gh pr view <n> --json state,mergeable,statusCheckRollup,labels`.
 - After slicing, the coordinator's remaining work is reading JSON and following this list. Run it in a fresh session on a small model.
