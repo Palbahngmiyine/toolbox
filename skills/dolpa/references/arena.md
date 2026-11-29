@@ -2,7 +2,7 @@
 
 Read this for `/dolpa arena <task>`, or when `references/architecting.md` sends a decision here. It makes several independent candidates of one artifact, such as a design shape, a spec section, or a research answer, picks a base, and grafts the strongest parts of the others into it. Repository instructions and the user's standing approvals outrank this file.
 
-Run it only when one attempt would lock in the wrong shape and reversing that later is expensive. Otherwise make the artifact alone: three candidates cost three times one. The arena touches no product code and adds no file to the repository.
+An explicit `/dolpa arena` always runs. The line and architecting escalate here on their own only when one attempt would lock in the wrong shape and reversing that later is expensive; otherwise they make the artifact alone, since three candidates cost three times one. The arena touches no product code and adds no file to the repository.
 
 ## Seats
 
