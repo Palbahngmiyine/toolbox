@@ -24,7 +24,7 @@ claude plugin marketplace add Palbahngmiyine/toolbox
 claude plugin install dolpa@toolbox
 ```
 
-Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 고친 내용을 병합 전에 써 보려면 그 브랜치를 새로 클론한 폴더에서 `claude plugin marketplace add "$PWD"`를 실행한 뒤 설치합니다. 경로로 설치하면 git이 추적하지 않는 파일까지 복사되므로, `.claude/worktrees`가 있는 작업 폴더에서는 실행하지 않습니다.
+Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 고친 내용을 병합 전에 써 보려면 그 브랜치를 새로 클론한 폴더에서 `claude plugin marketplace add "$PWD"`를 실행한 뒤 설치합니다. 경로로 설치하면 git이 추적하지 않는 파일까지 복사되므로, `.claude/worktrees`가 있는 작업 폴더에서는 실행하지 않습니다. 같은 이름 `toolbox`를 GitHub 소스로 이미 등록했다면 먼저 `claude plugin marketplace remove toolbox`로 지우고, 시험이 끝나면 GitHub 소스로 다시 등록합니다.
 
 설치할 때 Claude Code가 설정값을 묻고, 나중에는 `/config`에서 바꿉니다. 값은 `/dolpa:` 명령을 부를 때만 스킬 본문에 들어갑니다.
 
@@ -32,13 +32,13 @@ Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --ma
 |---|---|---|
 | `allowed_vendors` | `claude,codex,gemini,cursor-agent` | 저장소 코드를 읽어도 되는 CLI입니다. 빠진 벤더는 리뷰와 arena에서 부르지 않습니다. |
 | `review_order` | `codex,gemini,cursor-agent` | 독립 리뷰에 다른 벤더 CLI를 시도하는 순서입니다. |
-| `claude_model`, `codex_model`, `gemini_model` | `default` | 리뷰와 arena에서 각 CLI에 넘기는 모델입니다. `default`면 모델 플래그를 빼서 CLI 자체 기본값을 씁니다. |
+| `claude_model`, `codex_model`, `gemini_model` | `default` | codex와 gemini는 리뷰와 arena에서, claude는 arena 자리에서 넘기는 모델입니다. 작업자 모델은 dolpa의 모델 표를 따릅니다. `default`면 모델 플래그를 빼서 CLI 자체 기본값을 씁니다. |
 | `max_budget_usd` | `5` | swarm 작업자와 arena의 `claude -p --max-budget-usd` 값입니다. |
 
-예전에 스킬 디렉터리 링크로 설치했다면 링크를 지웁니다. 남겨 두면 `/dolpa`(링크된 작업 트리)와 `/dolpa:dolpa`(플러그인 복사본)가 함께 보이고 내용이 서로 달라집니다.
+예전에 스킬 디렉터리 링크로 설치했다면, `ls -l ~/.claude/skills`로 두 링크가 이 저장소를 가리키는지 확인한 뒤 지웁니다. 남겨 두면 `/dolpa`(링크된 작업 트리)와 `/dolpa:dolpa`(플러그인 복사본)가 함께 보이고 내용이 서로 달라집니다.
 
 ```bash
-rm -f ~/.claude/skills/dolpa ~/.claude/skills/dolpa-swarm ~/.claude/skills/research
+rm ~/.claude/skills/dolpa ~/.claude/skills/dolpa-swarm
 ```
 
 나머지 스킬은 에이전트의 스킬 디렉터리에 링크합니다.

@@ -1,6 +1,6 @@
 ---
 name: architecting
-description: Fix the shape of work that adds or moves state, a module boundary, or a public interface before any code: trace state owners, sketch two shapes, pick by tiebreaks, and record the loser. Invoke with /dolpa:architecting; the dolpa line's Spec state reads it too.
+description: Fix the shape of work that adds or moves state, a module boundary, or a public interface before any code. It traces state owners, sketches two shapes, picks by tiebreaks, and records the loser. Invoke with /dolpa:architecting; the dolpa line's Spec state reads it too.
 disable-model-invocation: true
 ---
 
@@ -31,7 +31,7 @@ If only one workable shape exists, write it and say in one line why the other ca
 
 Pick by these tiebreaks in order: each piece of state has one owner, each task has one way to do it, callers need to know least, and the shape is cheapest to reverse. Run the riskiest assumption's command for the winner before writing it down. If it fails, take the other shape or go back to Trace. A choice that falls under the line's Decisions goes to the user as that section says.
 
-Escalate to `${CLAUDE_SKILL_DIR}/../arena/SKILL.md` instead of picking alone only when both hold: the two shapes stay close after the tiebreaks, and reversing the choice after merge is expensive, such as a schema, a public API, or a protocol.
+Escalate to arena instead of picking alone only when both hold: the two shapes stay close after the tiebreaks, and reversing the choice after merge is expensive, such as a schema, a public API, or a protocol. Inside the line, read `${CLAUDE_SKILL_DIR}/../arena/SKILL.md` as the line says. Run alone, stop and ask the user to run `/dolpa:arena <decision>`, because arena's settings load only when it is invoked.
 
 ## Record
 

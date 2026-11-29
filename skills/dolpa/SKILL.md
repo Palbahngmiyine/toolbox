@@ -10,7 +10,7 @@ Run one work item through a fixed line. Repository instructions and the user's s
 
 ## Commands
 
-Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, where `<name>` follows `dolpa:`. After about ten merged items, suggest `/dolpa:outer-loop` once.
+Each command is a skill in the `dolpa` plugin. Only `research` can be called by the model; when the line needs another one, read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, where `<name>` follows `dolpa:`. A file read this way shows `${...}` unreplaced: there, `${CLAUDE_SKILL_DIR}` is that file's own directory, and each `${user_config.KEY}` is the value this file gives, with `claude_model` set to `${user_config.claude_model}`. After about ten merged items, suggest `/dolpa:outer-loop` once.
 
 | Command | Use |
 |---|---|
@@ -66,7 +66,7 @@ Record the state where the item lives, so any session can resume it without earl
 ## Review
 
 - The reviewer is a separate process or a fresh subagent working in a checkout of the head with no uncommitted changes. Never a fork or a continuation of the authoring session. One completed review per head.
-- Take the first reviewer that works, in this order: other vendors' CLIs in the order `${user_config.review_order}`, skipping any not in `${user_config.allowed_vendors}`: `codex review --base <branch> -c model="${user_config.codex_model}"`, `gemini -p -m ${user_config.gemini_model}`, or `cursor-agent -p`; then the author's vendor on a different model, such as `claude -p --model <other>`; then the author's own model in a fresh process. A model value of `default` means leaving that flag out. A different vendor is preferred, not required. The isolation rules below hold for every one of them.
+- Use only vendors in `${user_config.allowed_vendors}`; this session's own vendor already reads the code and stays allowed. Take the first reviewer that works, in this order: other vendors' CLIs in the order `${user_config.review_order}`: `codex review --base <branch> -c model="${user_config.codex_model}"`, `gemini -p -m ${user_config.gemini_model}`, or `cursor-agent -p`; then the author's vendor on a different model, such as `claude -p --model <other>`; then the author's own model in a fresh process. A model value of `default` means leaving that flag out. A different vendor is preferred, not required. The isolation rules below hold for every one of them.
 - A reviewer that exits non-zero, reports a usage limit, or returns nothing has not reviewed. Do not retry it or wait for it. Move to the next, and name in the description the reviewer that ran and why each earlier one did not. A review bot on the pull request that has not finished is not the review.
 - Its whole input is the base and head commits and the acceptance criteria. Withhold the conversation, the pull request description, the author's summary, test results, and earlier findings, and tell it not to read the pull request or the commit log. Say nothing about what the change fixes or why it is safe.
 - It reports only defects it can show, most severe first, ten at most: file and line, the input or state that fails, and the wrong result. An empty report is a valid result. It does not rerun checks CI ran, and opens files outside the diff only to confirm a suspected defect.
