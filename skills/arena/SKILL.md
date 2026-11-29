@@ -32,11 +32,11 @@ Write the rubric apart from the brief, and do not show it to candidates: three t
 
 ## Fan out
 
-Start every allowed seat at once, read-only, each writing to its own file outside the repository. A model value of `default` means leaving that flag out:
+Start every allowed seat at once, read-only, each writing to its own file in `OUT=$(mktemp -d)`, never in the repository, where `claude.md` can be `CLAUDE.md` on a case-insensitive filesystem. A model value of `default` means leaving that flag out:
 
-- `claude -p --permission-mode plan --model ${user_config.claude_model} --effort high --max-budget-usd ${user_config.max_budget_usd} "$BRIEF" > claude.md`
-- `codex exec -s read-only -m ${user_config.codex_model} -o codex.md "$BRIEF"`
-- `gemini -p "$BRIEF" --approval-mode plan -m ${user_config.gemini_model} > gemini.md`
+- `claude -p --permission-mode plan --model ${user_config.claude_model} --effort high --max-budget-usd ${user_config.max_budget_usd} "$BRIEF" > "$OUT/claude.md"`
+- `codex exec -s read-only -m ${user_config.codex_model} -o "$OUT/codex.md" "$BRIEF"`
+- `gemini -p "$BRIEF" --approval-mode plan -m ${user_config.gemini_model} > "$OUT/gemini.md"`
 
 A seat that exits non-zero, reports a usage limit, or returns nothing has not answered: do not retry or wait, as in the line's Review. Two answers still make an arena. With fewer, make the artifact alone and record why the arena did not run.
 

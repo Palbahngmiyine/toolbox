@@ -34,7 +34,7 @@
         "claude_model": {
           "type": "string",
           "title": "Claude model",
-          "description": "Value for claude --model in arena seats and unattended runs, such as opus. 'default' leaves the flag out.",
+          "description": "Value for claude --model in arena's Claude seat, such as opus. Workers follow the line's model table. 'default' leaves the flag out.",
           "default": "default"
         },
         "codex_model": {

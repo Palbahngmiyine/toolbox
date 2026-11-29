@@ -47,6 +47,6 @@ For each answer that is partly correct or wrong:
   - one example with real values, traced from the input to the result the user would see;
   - the real mechanism in simple words, not a metaphor.
 - Ask one new question on the same point, different from the first, and grade it the same way.
-- After two re-teach rounds on one point, give the answer with its source and mark the point not yet understood.
+- If the answer after the second re-teach round is still not correct, give the answer with its source and mark the point not yet understood.
 
 End with one line per point: understood, or not yet understood. When the target is a pull request waiting for the user's merge decision, put the points not yet understood next to that decision.

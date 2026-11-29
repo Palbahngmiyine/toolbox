@@ -29,7 +29,7 @@ Check the premises first, cheapest first, including the user's own records when 
 - Use primary sources: the official documentation for the version in use, source code, specifications, first-party API responses, and the user's own data. A secondary write-up may point to a primary source; it is never cited as one. Record the version or date each source describes.
 - Tag every finding with the question it answers. A finding that answers none goes to Parked as one line and is not followed further.
 - A question found mid-way joins the card only if its answer could change the decision, and then it replaces one so there are still at most three. Tell the user which.
-- Stop as soon as each question has a cited answer, or when the budget is spent. Coverage is not a reason to continue. A question still open is reported with what would answer it.
+- Stop as soon as the decision on the card can be made, even with a question still open, or when each question has a cited answer, or the budget is spent. Coverage is not a reason to continue. A question still open is reported with what would answer it.
 
 ## Check
 
