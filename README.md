@@ -24,7 +24,7 @@ claude plugin marketplace add Palbahngmiyine/toolbox
 claude plugin install dolpa@toolbox
 ```
 
-Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 고친 내용을 병합 전에 써 보려면 그 브랜치를 새로 클론한 폴더에서 `claude plugin marketplace add "$PWD"`를 실행한 뒤 설치합니다. 경로로 설치하면 git이 추적하지 않는 파일까지 복사되므로, `.claude/worktrees`가 있는 작업 폴더에서는 실행하지 않습니다. 같은 이름 `toolbox`를 GitHub 소스로 이미 등록했다면 먼저 `claude plugin marketplace remove toolbox`로 지우고, 시험이 끝나면 GitHub 소스로 다시 등록합니다.
+Claude Code 2.1.275 이상에서는 세션 안에서 `/plugin install dolpa --marketplace Palbahngmiyine/toolbox` 한 줄로도 설치합니다. 설치한 플러그인은 복사본이라 저장소를 고쳐도 바로 반영되지 않습니다. `claude plugin marketplace update toolbox` 다음에 `claude plugin update dolpa@toolbox`를 실행합니다. 고친 내용을 병합 전에 써 보려면 그 브랜치를 새로 클론한 폴더에서 `claude plugin marketplace add "$PWD"`를 실행한 뒤 설치합니다. 공식 문서상 로컬 경로로 추가한 마켓플레이스는 그 폴더를 그대로 로드해, 고친 내용이 다음 세션이나 `/reload-plugins`에 반영됩니다. 임시 설치에서는 저장소 전체가 플러그인 캐시에도 복사되었으므로, `.claude/worktrees`가 있는 작업 폴더에서는 실행하지 않습니다. 같은 이름 `toolbox`를 GitHub 소스로 이미 등록했다면 먼저 `claude plugin marketplace remove toolbox`로 지웁니다. 지우면 `dolpa`도 함께 빠지므로, 시험이 끝나면 GitHub 소스로 다시 `marketplace add`한 뒤 `claude plugin install dolpa@toolbox`도 다시 실행합니다.
 
 설치할 때 Claude Code가 설정값을 묻고, 나중에는 `/config`에서 바꿉니다. 값은 `/dolpa:` 명령을 부를 때만 스킬 본문에 들어갑니다.
 
