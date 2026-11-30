@@ -64,6 +64,14 @@ printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" $'![before](./before.png)\n\n![diagra
 printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" 'NOT_RUN(no browser on this machine)' "$how" "$notes" >"$tmp/ui-not-run.md"
 printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" "$how" "$edges" $'## Not verified\n\nNOT_RUN(no browser on this machine)' >"$tmp/ui-not-run-elsewhere.md"
 printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n'"$table"$'\n\n![Before and after](./before-after.png)' "$how" "$notes" >"$tmp/no-declaration.md"
+drawn=$'\n\n'"$table"$'\n\n![Before and after](./before-after.png)'
+printf '%s\n\n%s\n\n%s\n' \
+  $'## Before and after\n\nRendered output: none\n\nOther repositories write `Rendered output: changed` here.'"$drawn" \
+  "$how" "$notes" >"$tmp/quoted.md"
+printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\nRendered output: unchanged'"$drawn" "$how" "$notes" >"$tmp/no-command.md"
+printf '%s\n\n%s\n\n%s\n' $'## Before and after'"$drawn" \
+  $'## How it works\n\nRendered output: unchanged (`diff -r a b`)' "$notes" >"$tmp/declared-elsewhere.md"
+printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n- **Rendered output:** unchanged (`diff -r a b`)'"$drawn" "$how" "$notes" >"$tmp/list-item.md"
 cp "$tmp/full.md" "$tmp/with space.md"
 
 for passthrough in 'git status' 'gh pr list' 'gh pr view 3' 'echo gh pr created' 'gh pr create --web' \
@@ -115,8 +123,9 @@ check 'names only the missing picture' \
   "$(reason 'gh pr create --body-file mermaid-only.md' | grep -c 'is missing a picture of the change.*--attach\. Write')" 1
 check 'names only the missing table' \
   "$(reason 'gh pr create --body-file no-table.md' | grep -c 'is missing a table with a before column and an after column\. Write')" 1
-check 'names only the missing before and after section' \
-  "$(reason 'gh pr create --body-file no-sides.md' | grep -c "is missing a '## Before and after' section\. Write")" 1
+check 'names the missing before and after section and the rendered output line it holds' \
+  "$(reason 'gh pr create --body-file no-sides.md' |
+    grep -c "is missing a '## Before and after' section and a 'Rendered output: [^.]*\. Write")" 1
 check 'names only the missing how it works section' \
   "$(reason 'gh pr create --body-file no-heading.md' | grep -c "is missing a '## How it works' section")" 1
 check 'names only the missing edge cases section' \
@@ -124,7 +133,7 @@ check 'names only the missing edge cases section' \
 check 'names only the missing not verified section' \
   "$(reason 'gh pr create --body-file no-unverified.md' | grep -c "is missing a '## Not verified' section\. Write")" 1
 check 'names only the missing rendered output line' \
-  "$(reason 'gh pr create --body-file no-declaration.md' | grep -c "is missing a 'Rendered output: changed', 'unchanged', or 'none' line with the command that compared base and head\. Write")" 1
+  "$(reason 'gh pr create --body-file no-declaration.md' | grep -c "is missing a 'Rendered output: changed', 'unchanged', or 'none' line in that section, with the command that compared base and head in backticks unless none\. Write")" 1
 check 'names only the missing captures' \
   "$(reason 'gh pr create --body-file ui-combined.md' | grep -c 'is missing real captures of the changed screen.*NOT_RUN(reason) under the heading\. Write')" 1
 check 'names all seven when all are missing' \
@@ -145,6 +154,11 @@ check 'denies NOT_RUN in place of the captures when not a draft' "$(verdict 'gh 
 check 'denies a draft whose NOT_RUN is outside the before and after section' \
   "$(verdict 'gh pr create --draft -F ui-not-run-elsewhere.md')" deny
 check 'denies a body without the rendered output line' "$(verdict 'gh pr create -F no-declaration.md')" deny
+check 'ignores a rendered output value quoted in prose' "$(verdict 'gh pr create -F quoted.md')" passed
+check 'denies unchanged without the comparing command' "$(verdict 'gh pr create -F no-command.md')" deny
+check 'denies a rendered output line outside the before and after section' \
+  "$(verdict 'gh pr create -F declared-elsewhere.md')" deny
+check 'allows the rendered output line as a bold list item' "$(verdict 'gh pr create -F list-item.md')" passed
 sed 's/^Rendered output: changed/**Rendered output:** changed/' "$tmp/ui-combined.md" >"$tmp/ui-bold.md"
 check 'reads a bold rendered output line as changed' \
   "$(reason 'gh pr create -F ui-bold.md' | grep -c 'missing real captures')" 1

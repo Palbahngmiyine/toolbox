@@ -13,7 +13,7 @@ Read this when building the `## Before and after` section. Work from what the se
 Whether a change is a UI change is a command result, not the author's call. Before choosing a visual, compare what the base and the head render.
 
 - Render the same input on both: check out the base in a worktree outside the repository, build or serve each side the way the repository already does, and compare with `diff -r`, a snapshot test, or the fetched HTML of each route the change can reach. An internal change such as an encoding, a sort order, or a data shape counts when it reaches a page.
-- Under the heading, write `Rendered output: changed`, `unchanged`, or `none` (`렌더링 결과: 변경`, `동일`, or `없음`), followed by the command that compared them. `changed` means that output differs, or the diff edits markup, styles, templates, components, or text or state shown on a screen, even when the comparison found no difference. `none` means the repository renders no page or screen.
+- Under the heading, on a line of its own, write `Rendered output: changed`, `unchanged`, or `none` (`렌더링 결과: 변경`, `동일`, or `없음`). After `changed` or `unchanged`, put the command that compared them in backticks on the same line. `changed` means that output differs, or the diff edits markup, styles, templates, components, or text or state shown on a screen, even when the comparison found no difference. `none` means the repository renders no page or screen.
 - `changed` is a UI change and takes the rules below; `unchanged` and `none` take Any other change.
 
 ## UI change
