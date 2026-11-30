@@ -30,7 +30,7 @@ The mediator is in `${user_config.allowed_vendors}` and is neither the author's 
   jq -r '.response | fromjson | "\(.verdict) \(.citation) \(.reason)"' "$OUT/mediator.json"
   ```
 
-- Another vendor runs its read-only command from the line's Review, writing to `"$OUT"`, never into the repository.
+- Another vendor runs its command from the line's Review with this brief, under the same read-only or throwaway-worktree condition, writing to `"$OUT"`, never into the repository.
 
 ## Verdict
 
