@@ -3,7 +3,7 @@ set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 hook="$here/pr-explain.sh"
-tmp=$(mktemp -d)
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/pr-explain.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 failures=0
 
@@ -22,7 +22,12 @@ reason() { payload "$1" | "$hook" | jq -r '.hookSpecificOutput.permissionDecisio
 
 fence='```'
 diagram="${fence}mermaid"$'\nflowchart LR\n  a --> b\n'"${fence}"
-rows=$'| | Before | After |\n|---|---|---|\n| result | blocked | passes |'
+compare='(`diff -r base/_site head/_site`)'
+decl="Rendered output: unchanged $compare"
+ui="Rendered output: changed $compare"
+table=$'| | Before | After |\n|---|---|---|\n| result | blocked | passes |'
+rows="$decl"$'\n\n'"$table"
+uirows="$ui"$'\n\n'"$table"
 sides=$'## Before and after\n\n'"$rows"$'\n\n![Before and after](./before-after.png)'
 how=$'## How it works\n\nA request passes the guard, then the store.'
 edges=$'## Edge cases\n\n> [!WARNING]\n> A session that is already running keeps the old guard.\n\n**Restart is needed**\n- When: the agent started before the merge.'
@@ -30,15 +35,15 @@ unverified=$'## Not verified\n\nNone'
 notes="$edges"$'\n\n'"$unverified"
 printf '%s\n\n%s\n\n%s\n' "$sides" "$how" "$notes" >"$tmp/full.md"
 printf '%s\n\n%s\n' \
-  $'## 변경 전후\n\n| 항목<br>Item | 변경 전<br>Before | 변경 후<br>After |\n|---|---|---|\n| 화면 | ![전](before.png) | ![후](after.png) |' \
+  $'## 변경 전후\n\n렌더링 결과: 변경 (`diff -r base/_site head/_site`)\n\n| 항목<br>Item | 변경 전<br>Before | 변경 후<br>After |\n|---|---|---|\n| 화면 | ![전](before.png) | ![후](after.png) |' \
   $'## 동작 원리\n\n요청은 검사를 거쳐 저장소로 갑니다.\n\n## 엣지 케이스\n\n없음\n\n## 확인하지 못한 것\n\n없음' >"$tmp/korean.md"
-printf '%s\n\n%s\n\n%s\n\n%s\n' $'## Before and after\n\nThe recordings follow, before first.' "$rows" "$how" "$notes" >"$tmp/recording.md"
+printf '%s\n\n%s\n\n%s\n\n%s\n' $'## Before and after\n\nThe recordings follow, before first.' "$uirows" "$how" "$notes" >"$tmp/recording.md"
 printf '%s\n\n%s\n\n%s\n\n%s\n' $'## Before and after\n\nhttps://github.com/user-attachments/assets/0a1b2c' "$rows" "$how" "$notes" >"$tmp/video.md"
 printf '%s\n\n%s\n\n%s\n\n%s\n\n%s\n' $'## Before and after\n\nSee the diagram.' "$rows" "$diagram" "$how" "$notes" >"$tmp/mermaid-only.md"
 printf '%s\n\n%s\n\n%s\n\n%s\n' $'## Before and after\n\nPass the image with --attach later.' "$rows" "$how" "$notes" >"$tmp/mention.md"
-printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n![Before and after](./before-after.png)' "$how" "$notes" >"$tmp/no-table.md"
-printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n| | After |\n|---|---|\n| result | passes |\n\n![after](./after.png)' "$how" "$notes" >"$tmp/after-only.md"
-printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n| | Before |\n|---|---|\n| result | blocked |\n\n![before](./before.png)' "$how" "$notes" >"$tmp/before-only.md"
+printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n'"$decl"$'\n\n![Before and after](./before-after.png)' "$how" "$notes" >"$tmp/no-table.md"
+printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n'"$decl"$'\n\n| | After |\n|---|---|\n| result | passes |\n\n![after](./after.png)' "$how" "$notes" >"$tmp/after-only.md"
+printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n'"$decl"$'\n\n| | Before |\n|---|---|\n| result | blocked |\n\n![before](./before.png)' "$how" "$notes" >"$tmp/before-only.md"
 printf '%s\n\n%s\n\n%s\n\n%s\n' "$rows" '![after](after.png)' "$how" "$notes" >"$tmp/no-sides.md"
 printf '%s\n\n%s\n' "$sides" "$notes" >"$tmp/no-heading.md"
 printf '%s\n\n%s\n\n%s\n' "$sides" "$how" "$unverified" >"$tmp/no-edges.md"
@@ -49,6 +54,16 @@ printf '%s\n\n%s\n\n%s\n\n%s\n' "$sides" "$how" $'## Edge cases\n\n> [!NOTE]\n> 
 printf '%s\n\n%s\n\n%s\n\n%s\n' "$sides" "$how" $'> [!WARNING]\n> A session that is already running keeps the old guard.' "$unverified" >"$tmp/alert-only.md"
 printf '%s\n\n%s\n\n%s\n' "$sides" "$how" "$edges" >"$tmp/no-unverified.md"
 printf '%s\n' 'Fixes the bug.' >"$tmp/bare.md"
+# Rendered output that changed. The combined image is the case where a changed
+# sidebar shipped with only a drawn diagram.
+uisides=$'## Before and after\n\n'"$uirows"
+printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" '![Before and after](./before-after.png)' "$how" "$notes" >"$tmp/ui-combined.md"
+printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" $'| Before | After |\n|---|---|\n| ![before](./before.png) | ![after](./after.png) |' "$how" "$notes" >"$tmp/ui-captures.md"
+printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" $'<img alt="Before" src="./sidebar-1.png"> <img alt="After" src="./sidebar-2.png">' "$how" "$notes" >"$tmp/ui-img.md"
+printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" $'![before](./before.png)\n\n![diagram](./flow.png)' "$how" "$notes" >"$tmp/ui-before-only.md"
+printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" 'NOT_RUN(no browser on this machine)' "$how" "$notes" >"$tmp/ui-not-run.md"
+printf '%s\n\n%s\n\n%s\n\n%s\n' "$uisides" "$how" "$edges" $'## Not verified\n\nNOT_RUN(no browser on this machine)' >"$tmp/ui-not-run-elsewhere.md"
+printf '%s\n\n%s\n\n%s\n' $'## Before and after\n\n'"$table"$'\n\n![Before and after](./before-after.png)' "$how" "$notes" >"$tmp/no-declaration.md"
 cp "$tmp/full.md" "$tmp/with space.md"
 
 for passthrough in 'git status' 'gh pr list' 'gh pr view 3' 'echo gh pr created' 'gh pr create --web' \
@@ -108,9 +123,31 @@ check 'names only the missing edge cases section' \
   "$(reason 'gh pr create --body-file no-edges.md' | grep -c "is missing a '## Edge cases' section that opens with a > \[!WARNING\] or > \[!CAUTION\] alert, or says None\. Write")" 1
 check 'names only the missing not verified section' \
   "$(reason 'gh pr create --body-file no-unverified.md' | grep -c "is missing a '## Not verified' section\. Write")" 1
-check 'names all six when all are missing' \
+check 'names only the missing rendered output line' \
+  "$(reason 'gh pr create --body-file no-declaration.md' | grep -c "is missing a 'Rendered output: changed', 'unchanged', or 'none' line with the command that compared base and head\. Write")" 1
+check 'names only the missing captures' \
+  "$(reason 'gh pr create --body-file ui-combined.md' | grep -c 'is missing real captures of the changed screen.*NOT_RUN(reason) under the heading\. Write')" 1
+check 'names all seven when all are missing' \
   "$(reason 'gh pr create --body-file bare.md' |
-    grep -c 'Before and after.* and a table.* and a picture.* and a .## How it works.* and a .## Edge cases.* and a .## Not verified')" 1
+    grep -c 'Before and after.* and a table.* and a .Rendered output.* and a picture.* and a .## How it works.* and a .## Edge cases.* and a .## Not verified')" 1
+
+check 'allows separate before and after captures when the rendered output changed' \
+  "$(verdict 'gh pr create -F ui-captures.md')" passed
+check 'allows img tags whose alt texts say before and after' "$(verdict 'gh pr create -F ui-img.md')" passed
+check 'allows a draft with NOT_RUN under the heading in place of the captures' \
+  "$(verdict 'gh pr create --draft -F ui-not-run.md')" passed
+check 'allows -d as the draft flag' "$(verdict 'gh pr create -d -F ui-not-run.md')" passed
+check 'denies one combined image when the rendered output changed' "$(verdict 'gh pr create -F ui-combined.md')" deny
+check 'denies a drawn image beside a before capture only' "$(verdict 'gh pr create -F ui-before-only.md')" deny
+check 'denies one combined recording when the rendered output changed' \
+  "$(verdict 'gh pr create -F recording.md --attach before-after.mp4')" deny
+check 'denies NOT_RUN in place of the captures when not a draft' "$(verdict 'gh pr create -F ui-not-run.md')" deny
+check 'denies a draft whose NOT_RUN is outside the before and after section' \
+  "$(verdict 'gh pr create --draft -F ui-not-run-elsewhere.md')" deny
+check 'denies a body without the rendered output line' "$(verdict 'gh pr create -F no-declaration.md')" deny
+sed 's/^Rendered output: changed/**Rendered output:** changed/' "$tmp/ui-combined.md" >"$tmp/ui-bold.md"
+check 'reads a bold rendered output line as changed' \
+  "$(reason 'gh pr create -F ui-bold.md' | grep -c 'missing real captures')" 1
 
 if [[ "$failures" -gt 0 ]]; then
   echo "$failures failed"
