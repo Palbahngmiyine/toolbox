@@ -60,9 +60,11 @@ image='!\[[^]]*\]\(|<img[[:space:]]'
 video='<video[[:space:]]|https://github\.com/user-attachments/assets/'
 attach='[[:space:]]--attach[[:space:]=]+[^[:space:]]'
 
-# The result of comparing what base and head render. `changed` is a UI change.
-rendered='(Rendered output|렌더링 결과)\**:\**[[:space:]]*'
-declared="${rendered}(changed|unchanged|none|변경|동일|없음)"
+# The result of comparing what base and head render, on its own line in the
+# before and after section. `changed` is a UI change. `changed` and `unchanged`
+# name the comparing command in backticks on the same line; `none` needs none.
+rendered=$'(^|\n)[[:space:]]*([-*][[:space:]]+)?\\**(Rendered output|렌더링 결과)\\**:\\**[[:space:]]*'
+declared="${rendered}"'((changed|unchanged|변경|동일)[^`'$'\n'']*`[^`'$'\n'']+`|none|없음)'
 changed="${rendered}(changed|변경)"
 # A reference that can carry a before or after label: an image, an img tag, or
 # an attached file.
@@ -115,9 +117,9 @@ missing=()
   missing+=("a '## Before and after' section")
 [[ "$text" =~ $table ]] ||
   missing+=("a table with a before column and an after column")
-[[ "$text" =~ $declared ]] ||
-  missing+=("a 'Rendered output: changed', 'unchanged', or 'none' line with the command that compared base and head")
-if [[ "$text" =~ $changed ]]; then
+[[ "$section" =~ $declared ]] ||
+  missing+=("a 'Rendered output: changed', 'unchanged', or 'none' line in that section, with the command that compared base and head in backticks unless none")
+if [[ "$section" =~ $changed ]]; then
   has_captures || [[ "$cmd" =~ $draft && "$section" == *"NOT_RUN("* ]] ||
     missing+=("real captures of the changed screen: one image or recording labeled before and another labeled after, or a draft with NOT_RUN(reason) under the heading")
 else
