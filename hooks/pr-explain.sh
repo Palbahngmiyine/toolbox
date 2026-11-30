@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # PreToolUse hook for the Bash tool. Denies `gh pr create` when the pull request
 # description lacks a before and after section, a table that compares the two
-# states, a picture of the change, a section that explains how it works, an
-# edge cases section with an alert, or a not verified section.
+# states, a line that says whether the rendered output changed, a picture of
+# the change (separate before and after captures when it changed), a section
+# that explains how it works, an edge cases section with an alert, or a not
+# verified section.
 # It reads the description from the command or from its body file. Anything
 # else passes through.
 set -euo pipefail
@@ -58,18 +60,70 @@ image='!\[[^]]*\]\(|<img[[:space:]]'
 video='<video[[:space:]]|https://github\.com/user-attachments/assets/'
 attach='[[:space:]]--attach[[:space:]=]+[^[:space:]]'
 
+# The result of comparing what base and head render. `changed` is a UI change.
+rendered='(Rendered output|렌더링 결과)\**:\**[[:space:]]*'
+declared="${rendered}(changed|unchanged|none|변경|동일|없음)"
+changed="${rendered}(changed|변경)"
+# A reference that can carry a before or after label: an image, an img tag, or
+# an attached file.
+ref='!\[[^]]*\]\([^)]*\)|<img[[:space:]][^>]*>'
+attached='[[:space:]]--attach[[:space:]=]+("[^"]+"|'"'[^']+'"'|[^[:space:]]+)'
+draft='[[:space:]](--draft|-d)([[:space:]]|$)'
+
 # Succeeds when the description shows the change before and after.
 shows_change() {
   [[ "$text" =~ $image || "$text" =~ $video || "$cmd" =~ $attach ]]
 }
+
+# Prints `before`, `after`, or nothing for one reference. A reference that
+# names both, such as before-after.png, is neither.
+label() {
+  local s=$1 b=0 a=0
+  [[ "$s" == *[Bb][Ee][Ff][Oo][Rr][Ee]* || "$s" == *"변경 전"* ]] && b=1
+  [[ "$s" == *[Aa][Ff][Tt][Ee][Rr]* || "$s" == *"변경 후"* ]] && a=1
+  if [[ $b == 1 && $a == 0 ]]; then
+    echo before
+  elif [[ $a == 1 && $b == 0 ]]; then
+    echo after
+  fi
+}
+
+# Succeeds when one reference is labeled before and another after.
+has_captures() {
+  local source rest seen="" r
+  for source in "$text" "$cmd"; do
+    rest=$source
+    while [[ "$rest" =~ $ref || ("$source" == "$cmd" && "$rest" =~ $attached) ]]; do
+      r=${BASH_REMATCH[0]}
+      rest=${rest#*"$r"}
+      seen+=" $(label "$r")"
+    done
+  done
+  [[ "$seen" == *before* && "$seen" == *after* ]]
+}
+
+# The text of the before and after section, up to the next level-two heading.
+section=""
+if [[ "$text" =~ $sides ]]; then
+  section=${text#*"${BASH_REMATCH[0]}"}
+  nl=$'\n'
+  section=${section%%"$nl## "*}
+fi
 
 missing=()
 [[ "$text" =~ $sides ]] ||
   missing+=("a '## Before and after' section")
 [[ "$text" =~ $table ]] ||
   missing+=("a table with a before column and an after column")
-shows_change ||
-  missing+=("a picture of the change: a recording or screenshots for a UI change, otherwise a drawn before and after image, passed with --attach")
+[[ "$text" =~ $declared ]] ||
+  missing+=("a 'Rendered output: changed', 'unchanged', or 'none' line with the command that compared base and head")
+if [[ "$text" =~ $changed ]]; then
+  has_captures || [[ "$cmd" =~ $draft && "$section" == *"NOT_RUN("* ]] ||
+    missing+=("real captures of the changed screen: one image or recording labeled before and another labeled after, or a draft with NOT_RUN(reason) under the heading")
+else
+  shows_change ||
+    missing+=("a picture of the change: a drawn before and after image, passed with --attach")
+fi
 [[ "$text" =~ $heading ]] ||
   missing+=("a '## How it works' section that explains the principle")
 [[ "$text" =~ $edges && ("$text" =~ $alert || "$text" =~ $none) ]] ||
