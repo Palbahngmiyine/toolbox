@@ -20,10 +20,10 @@ The mediator is in `${user_config.allowed_vendors}` and is neither the author's 
 
 - One fresh read-only process per finding. Its whole input is the finding verbatim, the author's answer verbatim, the base and head commits, and the acceptance criteria. Withhold the conversation, the pull request description, and other verdicts.
 - Ask for JSON through `--json-schema` with three required strings: `verdict`, one of `defect`, `not_defect`, or `cannot_tell`; `citation`, a `file:line`; and `reason`, one sentence.
-- With `agy`, put every flag before `-p`; a flag after the prompt is ignored. Plan mode blocks writes, and reading needs prefix allow rules, since a headless run denies every unlisted command. A model value of `default` means leaving `--model` out:
+- With `agy`, put every flag before `-p`; a flag after the prompt is ignored. Plan mode blocks writes, and reading needs prefix allow rules, since a headless run denies every unlisted command. A chained command such as `git rev-parse HEAD && git show <head>` fails the prefix check as a whole, and the first denial ends the run with exit 0 and an empty `.response`, so end the brief with: run one shell command per call, never chained with `&&`, `;`, or `|`, and only `cat`, `sed -n`, `grep`, `ls`, `git diff`, or `git show`. An empty `.response` is a run that fails. A model value of `default` means leaving `--model` out:
 
   ```
-  OUT=$(mktemp -d)
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/dolpa.XXXXXX")
   agy --mode plan --model ${user_config.agy_model} \
     --settings '{"permissions":{"allow":["command(cat)","command(sed -n)","command(grep)","command(ls)","command(git diff)","command(git show)"]}}' \
     --output-format json --json-schema "$SCHEMA" -p "$BRIEF" > "$OUT/mediator.json"

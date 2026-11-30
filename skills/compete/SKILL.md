@@ -32,7 +32,7 @@ Write the rubric apart from the brief, and do not show it to candidates: three t
 
 ## Fan out
 
-Start every allowed seat at once, read-only, each writing to its own file in `OUT=$(mktemp -d)`, never in the repository, where `claude.md` can be `CLAUDE.md` on a case-insensitive filesystem. A model value of `default` means leaving that flag out:
+Start every allowed seat at once, read-only, each writing to its own file in `OUT=$(mktemp -d "${TMPDIR:-/tmp}/dolpa.XXXXXX")`, never in the repository (macOS `mktemp -d` without a template ignores `$TMPDIR`, and the Claude sandbox denies the folder it picks instead), where `claude.md` can be `CLAUDE.md` on a case-insensitive filesystem. A model value of `default` means leaving that flag out:
 
 - `claude -p --permission-mode plan --model ${user_config.claude_model} --effort high --max-budget-usd ${user_config.max_budget_usd} "$BRIEF" > "$OUT/claude.md"`
 - `codex exec -s read-only -m ${user_config.codex_model} -o "$OUT/codex.md" "$BRIEF"`
