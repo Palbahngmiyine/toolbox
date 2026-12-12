@@ -90,7 +90,7 @@ Decide reversible questions yourself, record the choice and its reason in the pu
 - Agent instructions, permission settings, CI gates, or check allowlists.
 - A requirement that contradicts another requirement or the user's stated intent.
 
-These are the pull requests the user reads before merge; for the rest, the command in the description is the user's check. Ask with one question that states the decision, the options, and what each option costs. If no question tool is available, mark the item `needs-human` and stop that item only.
+These are the pull requests the user reads before merge; for the rest, the command in the description is the user's check. A question tool such as `AskUserQuestion` halts the whole session, background work included, until the user answers, so do not ask while any other item, worker, or check can still advance. Record on the item the decision, the options, and what each option costs, mark it `needs-human`, and continue. Once nothing else can advance, ask every recorded decision in one batch; when the user said they are away, such as "going to bed" or "don't stop", or no question tool is available, put the batch in the final report instead and end.
 
 ## Evidence
 
