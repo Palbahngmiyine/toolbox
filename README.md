@@ -4,7 +4,7 @@ LLM과 함께 일할 때 필요한 도구를 모아 두는 곳입니다. 에이�
 
 | 경로 | 용도 |
 |---|---|
-| `dolpa` 플러그인 | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 명령은 `/dolpa:deliver`(작업 하나), `/dolpa:parallel`(큰 작업의 병렬 진행), `/dolpa:design`(코드 전 설계), `/dolpa:compete`(세 벤더 후보 경쟁), `/dolpa:teach`(변경 설명과 퀴즈), `/dolpa:research`(목표가 기다리는 질문만 1차 자료로 답함, 단독 사용 가능), `/dolpa:improve`(라인 자체 개선)입니다. 스킬 파일은 `skills/` 아래 같은 이름의 폴더에 있습니다. |
+| `dolpa` 플러그인 | 작업 하나를 스펙부터 병합된 PR까지 적은 토큰으로 진행합니다. 작업은 스펙의 태스크, 이슈, 대화로 받은 요청 중 무엇이든 됩니다. 결정적 검사를 먼저 거치고 독립 리뷰는 한 번만 받습니다. 명령은 `/dolpa:deliver`(작업 하나), `/dolpa:parallel`(큰 작업의 병렬 진행), `/dolpa:criteria`(사람과 함께 정하는 정량적 완료 기준), `/dolpa:design`(코드 전 설계), `/dolpa:compete`(세 벤더 후보 경쟁), `/dolpa:teach`(변경 설명과 퀴즈), `/dolpa:research`(목표가 기다리는 질문만 1차 자료로 답함, 단독 사용 가능), `/dolpa:improve`(라인 자체 개선)입니다. 스킬 파일은 `skills/` 아래 같은 이름의 폴더에 있습니다. |
 | `skills/conventional-commit` | Conventional Commits 형식으로 커밋 메시지를 씁니다. |
 | `skills/fork-pr` | fork에서 upstream으로 PR을 엽니다. |
 | `skills/evening-socratic-journal` | 그날의 에이전트 세션을 문답을 거쳐 일기로 남깁니다. |

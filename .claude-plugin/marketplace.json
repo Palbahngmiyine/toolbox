@@ -8,10 +8,11 @@
     {
       "name": "dolpa",
       "source": "./",
-      "description": "Take one work item from spec to a merged pull request on a minimal token budget, with commands for parallel lanes, design before code, competing candidates, explaining a change with a quiz, goal-bound research, and improving the line.",
+      "description": "Take one work item from spec to a merged pull request on a minimal token budget, with commands for parallel lanes, quantitative acceptance criteria set with the user, design before code, competing candidates, explaining a change with a quiz, goal-bound research, and improving the line.",
       "skills": [
         "./skills/deliver",
         "./skills/parallel",
+        "./skills/criteria",
         "./skills/design",
         "./skills/compete",
         "./skills/teach",

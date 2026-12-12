@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: Take one work item, such as a spec task, an issue, or a plain request, from spec to a merged pull request on a minimal token budget, with deterministic gates first, one independent review per green head, and the user asked only for critical decisions. Invoke with /dolpa:deliver; the plugin's other commands are /dolpa:parallel, /dolpa:design, /dolpa:compete, /dolpa:teach, /dolpa:research, and /dolpa:improve. Do not use for reviews of someone else's PR or single edits.
+description: Take one work item, such as a spec task, an issue, or a plain request, from spec to a merged pull request on a minimal token budget, with deterministic gates first, one independent review per green head, and the user asked only for critical decisions. Invoke with /dolpa:deliver; the plugin's other commands are /dolpa:parallel, /dolpa:criteria, /dolpa:design, /dolpa:compete, /dolpa:teach, /dolpa:research, and /dolpa:improve. Do not use for reviews of someone else's PR or single edits.
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,7 @@ Each command is a skill in the `dolpa` plugin. Only `research` can be called by 
 |---|---|
 | `/dolpa:deliver <item>` | One work item through the line |
 | `/dolpa:parallel <work>` | Work too large for one item, run as parallel lanes |
+| `/dolpa:criteria <item>` | Quantitative acceptance criteria settled with the user; Intake reads it too |
 | `/dolpa:design <item>` | Fix the shape before code; the Spec state reads it too |
 | `/dolpa:compete <task>` | Independent candidates of one artifact, for a choice expensive to reverse |
 | `/dolpa:teach <target>` | Explain a change, then quiz the user on it |
@@ -26,7 +27,7 @@ Each command is a skill in the `dolpa` plugin. Only `research` can be called by 
 
 | State | Work | Exit |
 |---|---|---|
-| Intake | Check the item for acceptance criteria and scope, with a template or script where one exists. An external fact it waits on goes to `/dolpa:research`. | Checkable acceptance criteria and a list of what is out of scope |
+| Intake | Check the item for acceptance criteria and scope, with a template or script where one exists. When a criterion has no command and target, settle it per `${CLAUDE_SKILL_DIR}/../criteria/SKILL.md`. An external fact it waits on goes to `/dolpa:research`. | Each criterion with a command, a measured baseline, and a target, and a list of what is out of scope |
 | Spec | Write the requirement, the design note per `${CLAUDE_SKILL_DIR}/../design/SKILL.md`, tasks, and failing acceptance tests. | Item ready to implement |
 | Implement | One task, one fresh session, one branch. | Required local checks pass, PR opened |
 | Verify | CI only. No model. | Every required check is green on the head |
@@ -41,7 +42,7 @@ Record the state where the item lives, so any session can resume it without earl
 - Look for existing work on the item first: `gh pr list --state open --search "<item id or key words>"` and `git branch --all --list "*<item id>*"`. Resume it instead of opening a second branch.
 - Keep at most two items in progress per repository unless the user set another limit. One worktree holds one item; never reuse it for a different one.
 - Slice a task in the Spec state so its diff outside tests stays under about 400 changed lines, unless the repository sets another limit. A task that cannot be sliced says why in the item.
-- Performance or cost work needs a measured baseline, a target, and a stop condition in the item. Test one hypothesis per pull request, and revert it when the measurement gets worse.
+- Performance or cost work needs its criteria, stop condition included, per `criteria` in the item. Test one hypothesis per pull request, and revert it when the measurement gets worse.
 - When the user's own instructions set working hours or a weekly item cap, start new work only inside them. Outside them, record the request where the repository tracks work and do not implement it unless the user states why it is urgent; record that reason with it.
 
 ## Token Rules
@@ -96,4 +97,4 @@ These are the pull requests the user reads before merge; for the rest, the comma
 
 - Write the pull request description per `references/pr-description.md`. The user reads the spec change, not the code; a correction arrives as a comment on a spec line or acceptance criterion and sends the item back to Spec.
 - After the merge, check the change once where it is deployed and record the result on the item before marking it done. If it is not deployed yet, leave the item open.
-- Report each check as `PASS(scope, evidence)`, `FAIL(reason)`, `NOT_RUN(reason)`, or `NOT_APPLICABLE(reason)`. Agreement among agents is not evidence.
+- Report each check, every criterion's command run on the head included, as `PASS(scope, evidence)`, `FAIL(reason)`, `NOT_RUN(reason)`, or `NOT_APPLICABLE(reason)`. Agreement among agents is not evidence.

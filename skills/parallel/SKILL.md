@@ -24,6 +24,7 @@ Parallel work does not lower what an item costs. It shortens the wait, and every
 Do this once, on the strongest model, before any worker starts.
 
 - Write the spec for the whole work, then cut it into items that each pass Intake and the line's size limit. Settle a decision that spans items with `${CLAUDE_SKILL_DIR}/../design/SKILL.md` before cutting.
+- Settle every item's criteria with the user per `${CLAUDE_SKILL_DIR}/../criteria/SKILL.md`, in one batch for all items, before any worker starts. A worker has no one to ask, so an item with an open target does not start.
 - Record the items where the repository already tracks work, such as the spec's task list or sub-issues. Each item names the paths it may change and the items it depends on. A worker that needs a path outside its list stops and reports; it does not edit that path.
 - Give a file that many items must touch, such as registration, routing, schema, or a lock file, to one item scheduled before the others.
 - Branch items from the base branch. Stack an item on another only when it needs code that is not merged yet.
@@ -66,4 +67,4 @@ A lane is a chain of items in which each depends on the one before. Items in a l
 
 ## Report
 
-End with one table built from `gh`, not from memory: item, lane, pull request, state, fix cycles. Put `needs-human` items first with the question each one needs answered, then the pull requests the user reads before merge.
+End with one table built from `gh` and the item records, not from memory: item, lane, pull request, state, criteria passed out of total, fix cycles. Put `needs-human` items first with the question each one needs answered, then the pull requests the user reads before merge.
