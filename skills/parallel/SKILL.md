@@ -60,7 +60,7 @@ A lane is a chain of items in which each depends on the one before. Items in a l
 
 ## Stop
 
-- An item that reaches a decision listed in the line's Decisions is marked `needs-human`. Its lane stops; other lanes continue.
+- An item that reaches a decision listed in the line's Decisions, or the fix-cycle cap, is marked `needs-human` with its question recorded on the item. Its lane stops; other lanes continue. The coordinator does not ask while a worker runs or a pull request can still land: it keeps landing and starting the other lanes, and asks per the line's Decisions only when every lane is stopped or done.
 - Stop the whole parallel run when the base branch is red, when two items in a row fail for the same cause, or when the budget the user set is spent.
 - Do not restart a stopped item in another lane to get around its block.
 
