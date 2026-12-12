@@ -82,7 +82,7 @@ Record the state where the item lives, so any session can resume it without earl
 
 ## Decisions
 
-Decide reversible questions yourself, record the choice and its reason in the pull request, and continue. Stop and ask the user, and do not merge, when the item involves any of these:
+Decide reversible questions yourself, record the choice and its reason in the pull request, and continue. Stop that item, and do not merge, when it involves any of these:
 
 - Loss or migration of production data, or anything that cannot be undone. Change production data only through a script in the pull request, run dry first, never by an ad hoc query.
 - Authentication, authorization, secrets, or a trust boundary.
@@ -90,7 +90,7 @@ Decide reversible questions yourself, record the choice and its reason in the pu
 - Agent instructions, permission settings, CI gates, or check allowlists.
 - A requirement that contradicts another requirement or the user's stated intent.
 
-These are the pull requests the user reads before merge; for the rest, the command in the description is the user's check. A question tool such as `AskUserQuestion` halts the whole session, background work included, until the user answers, so do not ask while any other item, worker, or check can still advance. Record on the item the decision, the options, and what each option costs, mark it `needs-human`, and continue. Once nothing else can advance, ask every recorded decision in one batch; when the user said they are away, such as "going to bed" or "don't stop", or no question tool is available, put the batch in the final report instead and end.
+These are the pull requests the user reads before merge; for the rest, the command in the description is the user's check. A question tool such as `AskUserQuestion` halts the session until the user answers: background workers may finish, but their completion notices queue unread. So do not ask while any other item, worker, or check can still advance. Record on the item the decision, the options, and what each option costs, mark it `needs-human`, and continue. Once nothing else can advance, ask every recorded decision in one batch; when the user said they are away, such as "going to bed" or "don't stop", or no question tool is available, put the batch in the final report instead and end.
 
 ## Evidence
 
